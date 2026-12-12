@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aula 3 - Decisão: se / senão e indentação</title>
+  </head>
+  <body>
+    <p><a href="index.html">Voltar para o início</a></p>
+
+    <h1>Aula 3 — Decisão: se / senão e indentação</h1>
+
+    <h2>Abertura</h2>
+    <p>A Py encontrou um portão bloqueando a passagem. Para saber se pode atravessar, ela precisa verificar uma condição.</p>
+    <p>Será que existe uma forma de o programa escolher o que fazer dependendo da situação? Vamos descobrir!</p>
+
+    <h2>Como o computador toma decisões?</h2>
+    <p>Usamos <code>if</code> ("se") e <code>else</code> ("senão").</p>
+    <pre><code>idade = 12
+
+if idade > 10:
+    print("Pode jogar!")
+else:
+    print("Ainda não pode jogar!")</code></pre>
+    <p>Resultado:</p>
+    <pre><code>Pode jogar!</code></pre>
+    <p>O programa verifica se <code>idade &gt; 10</code>. Como 12 é maior que 10, a condição é verdadeira e o bloco do <code>if</code> é executado. O <code>else</code> só executa quando a condição é falsa.</p>
+
+    <h2>Comparando valores</h2>
+    <table border="1">
+      <tr>
+        <th>Símbolo</th>
+        <th>Significado</th>
+      </tr>
+      <tr>
+        <td><code>&gt;</code></td>
+        <td>Maior que</td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code></td>
+        <td>Menor que</td>
+      </tr>
+      <tr>
+        <td><code>==</code></td>
+        <td>Igual a</td>
+      </tr>
+      <tr>
+        <td><code>&gt;=</code></td>
+        <td>Maior ou igual a</td>
+      </tr>
+      <tr>
+        <td><code>&lt;=</code></td>
+        <td>Menor ou igual a</td>
+      </tr>
+    </table>
+    <p>Exemplo da diferença entre <code>&gt;</code> e <code>&gt;=</code>:</p>
+    <pre><code>idade = 10
+print(idade &gt; 10)   # falso (10 não é maior que 10)
+print(idade &gt;= 10)  # verdadeiro (10 é igual a 10)</code></pre>
+    <p>Importante: <code>==</code> compara se dois valores são iguais. O <code>=</code> sozinho serve para guardar valor em variável.</p>
+
+    <h2>O que é indentação?</h2>
+    <p>Em Python, a indentação (recuo no começo da linha, normalmente 4 espaços) mostra quais instruções estão dentro de um bloco.</p>
+    <pre><code>idade = 12
+
+if idade &gt; 10:
+    print("Pode jogar!")</code></pre>
+    <p>O <code>print()</code> está recuado porque pertence ao <code>if</code>. Também usamos dois-pontos (<code>:</code>) após a condição e após <code>else</code>.</p>
+    <p>Incorreto (sem indentação):</p>
+    <pre><code>idade = 12
+if idade &gt; 10:
+print("Pode jogar!")</code></pre>
+
+    <h2>Cuidado com os erros</h2>
+    <p>Ao usar <code>if</code> e <code>else</code>, lembre:</p>
+    <ol>
+      <li>Coloque <code>:</code> no final da condição.</li>
+      <li>Recue as linhas que pertencem ao bloco.</li>
+      <li>Use <code>==</code> para comparar igualdade (não <code>=</code>).</li>
+    </ol>
+
+    <h2>Hora de praticar</h2>
+    <p>A Py precisa decidir se consegue passar pelos desafios do caminho.</p>
+
+    <h3>Desafio 1 — Completar a comparação</h3>
+    <p>O portão só abre quando a Py tem mais de 10 pontos. Complete a condição para mostrar "Você ganhou!" quando ela tiver 15 pontos.</p>
+    <pre><code>pontos = 15
+if pontos [ ? ] 10:
+    print("Você ganhou!")
+else:
+    print("Tente de novo!")</code></pre>
+    <p>Opções:</p>
+    <ul>
+      <li>A) <code>&gt;</code></li>
+      <li>B) <code>&lt;</code></li>
+      <li>C) <code>==</code></li>
+      <li>D) <code>=</code></li>
+    </ul>
+    <p>Resposta correta: <strong>A</strong></p>
+
+    <h3>Desafio 2 — Montar o bloco de decisão</h3>
+    <p>A entrada permite passagem de quem tem 10 anos ou mais. Monte o programa para mostrar a mensagem correta.</p>
+    <p>Código fixo:</p>
+    <pre><code>idade = 12</code></pre>
+    <p>Peças:</p>
+    <ul>
+      <li><code>else:</code></li>
+      <li><code>    print("Pode entrar!")</code></li>
+      <li><code>if idade &gt;= 10:</code></li>
+      <li><code>    print("Ainda não pode entrar.")</code></li>
+    </ul>
+    <p>Resposta correta:</p>
+    <pre><code>idade = 12
+if idade &gt;= 10:
+    print("Pode entrar!")
+else:
+    print("Ainda não pode entrar.")</code></pre>
+
+    <h3>Desafio 3 — Encontrar o código correto</h3>
+    <p>A Py está aprendendo a escrever condições corretamente. Qual opção está certa?</p>
+    <p>Opções:</p>
+    <p>A)</p>
+    <pre><code>if pontos &gt; 10:
+print("Ganhou")</code></pre>
+    <p>B)</p>
+    <pre><code>if pontos &gt; 10
+    print("Ganhou")</code></pre>
+    <p>C)</p>
+    <pre><code>if pontos &gt; 10:
+    print("Ganhou")</code></pre>
+    <p>D)</p>
+    <pre><code>if pontos &gt; 10:
+print("Ganhou")
+else
+print("Perdeu")</code></pre>
+    <p>Resposta correta: <strong>C</strong></p>
+
+    <h2>Fechamento</h2>
+    <p>Conseguimos! A Py aprendeu que um programa pode tomar decisões dependendo de uma condição. Assim, ela descobriu se podia passar pelo portão.</p>
+    <p>Hoje aprendemos:</p>
+    <ul>
+      <li><code>if</code> verifica uma condição.</li>
+      <li><code>else</code> define o que acontece quando a condição é falsa.</li>
+      <li>Comparações verificam relações entre valores.</li>
+      <li>Indentação organiza os blocos de código.</li>
+      <li><code>:</code> indica o início de um bloco.</li>
+    </ul>
+    <p>Cada novo conhecimento deixa o caminho de volta um pouco mais próximo!</p>
+
+    <p><a href="index.html">Voltar para o início</a></p>
+  </body>
+</html>
