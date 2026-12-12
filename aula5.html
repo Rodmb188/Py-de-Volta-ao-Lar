@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aula 5 - Funções e revisão</title>
+  </head>
+  <body>
+    <p><a href="index.html">Voltar para o início</a></p>
+
+    <h1>Aula 5 — Funções e revisão</h1>
+
+    <h2>Abertura</h2>
+    <p>A Py finalmente reconheceu o caminho que leva até a região da toca dela! Falta pouco, mas ela quer aprender uma última coisa: criar comandos que possa reutilizar sempre que precisar.</p>
+    <p>Vamos aprender sobre funções e revisar tudo o que descobrimos nessa aventura.</p>
+
+    <h2>O que são funções?</h2>
+    <p>Uma função é um bloco de código com nome, que pode ser usado sempre que precisarmos.</p>
+    <pre><code>def saudacao():
+    print("Olá!")
+    print("Bem-vindo!")
+
+saudacao()</code></pre>
+    <p>Resultado:</p>
+    <pre><code>Olá!
+Bem-vindo!</code></pre>
+    <ul>
+      <li><code>def</code>: cria a função.</li>
+      <li><code>saudacao</code>: nome da função.</li>
+      <li><code>()</code>: fazem parte da definição e da chamada.</li>
+      <li>o código recuado fica dentro da função.</li>
+      <li><code>saudacao()</code>: chama (executa) a função.</li>
+    </ul>
+
+    <h2>Funções que recebem informações</h2>
+    <pre><code>def mostrar_dobro(numero):
+    print(numero * 2)
+
+mostrar_dobro(5)</code></pre>
+    <p>Resultado:</p>
+    <pre><code>10</code></pre>
+    <p>Aqui, <code>numero</code> é o <strong>nome do valor que a função recebe</strong>. Quando chamamos <code>mostrar_dobro(5)</code>, o valor <code>5</code> é enviado para a função. O símbolo <code>*</code> representa multiplicação em Python.</p>
+    <p>Podemos reutilizar a mesma função:</p>
+    <pre><code>mostrar_dobro(3)
+mostrar_dobro(8)
+mostrar_dobro(10)</code></pre>
+    <p>Resultado:</p>
+    <pre><code>6
+16
+20</code></pre>
+
+    <h2>Cuidado com os erros</h2>
+    <p>Criar uma função não é o mesmo que executá-la.</p>
+    <pre><code>def saudacao():
+    print("Olá!")</code></pre>
+    <p>Isso não mostra nada na tela. Para executar, é preciso chamar:</p>
+    <pre><code>saudacao()</code></pre>
+
+    <h2>Hora de praticar</h2>
+    <p>A Py está quase em casa e precisa da sua ajuda no último trecho.</p>
+
+    <h3>Desafio 1 — Montar e chamar a função</h3>
+    <p>A Py quer criar um comando de incentivo para usar quando precisar. Organize as instruções para criar a função e depois executá-la.</p>
+    <p>Peças:</p>
+    <ul>
+      <li><code>mensagem()</code></li>
+      <li><code>    print("Você consegue!")</code></li>
+      <li><code>def mensagem():</code></li>
+    </ul>
+    <p>Resposta correta:</p>
+    <pre><code>def mensagem():
+    print("Você consegue!")
+
+mensagem()</code></pre>
+
+    <h3>Desafio 2 — Completar a chamada</h3>
+    <p>A Py precisa descobrir o dobro de 4. Complete a chamada para a função mostrar 8.</p>
+    <pre><code>def mostrar_dobro(numero):
+    print(numero * 2)
+
+mostrar_dobro([ ? ])</code></pre>
+    <p>Opções:</p>
+    <ul>
+      <li>A) <code>4</code></li>
+      <li>B) <code>8</code></li>
+      <li>C) <code>2</code></li>
+      <li>D) <code>"4"</code></li>
+    </ul>
+    <p>Resposta correta: <strong>A</strong></p>
+
+    <h3>Desafio 3 — Revisão</h3>
+    <p>A Py quer conferir se aprendeu a usar variáveis e decisões. O que aparece na tela?</p>
+    <pre><code>pontos = 3
+if pontos &gt; 2:
+    print("Passou!")
+else:
+    print("Tente de novo")</code></pre>
+    <p>Opções:</p>
+    <ul>
+      <li>A) <code>Tente de novo</code></li>
+      <li>B) <code>Passou!</code></li>
+      <li>C) <code>3</code></li>
+      <li>D) Nada aparece</li>
+    </ul>
+    <p>Resposta correta: <strong>B</strong></p>
+
+    <h2>Revisão geral</h2>
+    <ul>
+      <li><strong>Sequência:</strong> o programa executa instruções em ordem; <code>print()</code> mostra mensagens.</li>
+      <li><strong>Variáveis:</strong> guardam informações que podem ser usadas e atualizadas.</li>
+      <li><strong>Decisões:</strong> <code>if</code> e <code>else</code> escolhem caminhos conforme uma condição.</li>
+      <li><strong>Repetições:</strong> <code>for</code> e <code>range()</code> repetem instruções.</li>
+      <li><strong>Funções:</strong> <code>def</code> cria blocos reutilizáveis; é preciso chamar a função para executar.</li>
+    </ul>
+
+    <h2>Fechamento</h2>
+    <p>Conseguimos chegar até aqui! A Py aprendeu sobre sequência, variáveis, decisões, repetições e funções. E olha só: ela já consegue ver a toca!</p>
+    <p>Mas ainda existe um último trecho do caminho. Vamos revisar o que aprendemos para ajudar a Py a concluir a jornada?</p>
+
+    <p><a href="index.html">Voltar para o início</a></p>
+  </body>
+</html>
