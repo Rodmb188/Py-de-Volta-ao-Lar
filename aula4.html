@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aula 4 - Repetição: laços</title>
+  </head>
+  <body>
+    <p><a href="index.html">Voltar para o início</a></p>
+
+    <h1>Aula 4 — Repetição: laços</h1>
+
+    <h2>Abertura</h2>
+    <p>A Py chegou a uma trilha com pedras para atravessar um riacho. Para passar, ela precisa repetir o mesmo movimento várias vezes.</p>
+    <p>Mas será que precisamos escrever a mesma instrução uma por uma? Vamos aprender a usar repetições!</p>
+
+    <h2>O que são laços de repetição?</h2>
+    <p>Um laço permite executar instruções várias vezes sem repetir o código manualmente. Em Python, usamos <code>for</code>.</p>
+    <pre><code>for i in range(3):
+    print("Oi!")</code></pre>
+    <p>Resultado:</p>
+    <pre><code>Oi!
+Oi!
+Oi!</code></pre>
+    <ul>
+      <li><code>for</code>: cria a repetição.</li>
+      <li><code>i</code>: variável usada na repetição.</li>
+      <li><code>range(3)</code>: define quantas repetições acontecem.</li>
+      <li>a linha recuada é o que será repetido.</li>
+    </ul>
+    <p><strong>Observação importante:</strong> <code>range(4)</code> gera 4 repetições (os valores 0, 1, 2, 3). Isso não significa que a contagem começa em 1; significa que o bloco se repete 4 vezes.</p>
+
+    <h2>Usando range() para contar</h2>
+    <pre><code>for numero in range(1, 4):
+    print(numero)</code></pre>
+    <p>Resultado:</p>
+    <pre><code>1
+2
+3</code></pre>
+    <p>O primeiro número é onde começa. O segundo é onde para, <strong>sem incluir</strong> esse último número. Por isso <code>range(1, 4)</code> mostra 1, 2 e 3.</p>
+
+    <h2>Por que usar repetições?</h2>
+    <p>Sem laço:</p>
+    <pre><code>print("Moeda coletada!")
+print("Moeda coletada!")
+print("Moeda coletada!")
+print("Moeda coletada!")
+print("Moeda coletada!")</code></pre>
+    <p>Com laço:</p>
+    <pre><code>for i in range(5):
+    print("Moeda coletada!")</code></pre>
+    <p>Mesmo resultado, com menos código e mais organização.</p>
+
+    <h2>Cuidado com os erros</h2>
+    <pre><code>for i in range(3)
+    print("Oi!")</code></pre>
+    <p>Faltou <code>:</code> no final da linha do <code>for</code>. Correto:</p>
+    <pre><code>for i in range(3):
+    print("Oi!")</code></pre>
+
+    <h2>Hora de praticar</h2>
+    <p>A Py precisa programar um painel luminoso para repetir instruções e abrir o portão.</p>
+
+    <h3>Desafio 1 — Contar repetições</h3>
+    <p>A Py precisa repetir um movimento 4 vezes. Quantas vezes a palavra "Python" aparece na tela?</p>
+    <pre><code>for i in range(4):
+    print("Python")</code></pre>
+    <p>Opções:</p>
+    <ul>
+      <li>A) 1 vez</li>
+      <li>B) 3 vezes</li>
+      <li>C) 4 vezes</li>
+      <li>D) 5 vezes</li>
+    </ul>
+    <p>Resposta correta: <strong>C</strong></p>
+
+    <h3>Desafio 2 — Completar o range</h3>
+    <p>A Py encontrou pedras numeradas de 1 a 5. Complete o código para mostrar todos esses números.</p>
+    <pre><code>for numero in range(1, [ ? ]):
+    print(numero)</code></pre>
+    <p>Opções:</p>
+    <ul>
+      <li>A) <code>5</code></li>
+      <li>B) <code>6</code></li>
+      <li>C) <code>4</code></li>
+      <li>D) <code>10</code></li>
+    </ul>
+    <p>Resposta correta: <strong>B</strong></p>
+
+    <h3>Desafio 3 — Montar o laço</h3>
+    <p>A Py conseguiu atravessar e quer comemorar! Monte o programa para mostrar "Boa jogada!" 3 vezes.</p>
+    <p>Peças:</p>
+    <ul>
+      <li><code>    print("Boa jogada!")</code></li>
+      <li><code>for i in range(3):</code></li>
+    </ul>
+    <p>Resposta correta:</p>
+    <pre><code>for i in range(3):
+    print("Boa jogada!")</code></pre>
+
+    <h2>Fechamento</h2>
+    <p>Muito bem! A Py conseguiu atravessar a trilha usando repetições.</p>
+    <p>Hoje aprendemos:</p>
+    <ul>
+      <li>Laços repetem instruções.</li>
+      <li><code>for</code> cria uma repetição.</li>
+      <li><code>range()</code> define quantas repetições ou uma sequência de números.</li>
+      <li>A indentação mostra o que será repetido.</li>
+    </ul>
+    <p>Estamos cada vez mais perto de casa!</p>
+
+    <p><a href="index.html">Voltar para o início</a></p>
+  </body>
+</html>
