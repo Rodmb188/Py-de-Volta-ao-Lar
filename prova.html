@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prova final</title>
+  </head>
+  <body>
+    <p><a href="index.html">Voltar para o início</a></p>
+
+    <h1>Prova final (10 questões — 10 a 15 minutos)</h1>
+
+    <h2>Introdução</h2>
+    <p>Este é o último trecho da jornada da Py! Para encontrar a entrada da toca, precisamos resolver alguns desafios usando tudo o que aprendemos. Leia cada questão com atenção e faça o seu melhor. A Py está contando com a sua ajuda.</p>
+
+    <h2>Regras</h2>
+    <ul>
+      <li>10 questões (2 por aula).</li>
+      <li>Nota = acertos × 10%.</li>
+      <li><strong>Aprovação:</strong> 70% ou mais (7/10) → mensagem de conclusão + emissão de <strong>Certificado de Participação</strong> (apelido, data, carga horária aproximada: 2 horas).</li>
+      <li><strong>Abaixo de 70%:</strong> mostrar nota, incentivar e permitir tentar de novo (registrar nova tentativa).</li>
+      <li>Feedback por questão: 1ª tentativa errada = dica; 2ª errada = resposta correta com explicação; acerto = explicação curta.</li>
+    </ul>
+
+    <h2>Questão 1 (Aula 1 — sequência)</h2>
+    <p>Qual é a ordem correta para mostrar: "Olá", depois "Tudo bem?", depois "Tchau"?</p>
+    <ul>
+      <li>A) <code>print("Tchau")</code> / <code>print("Tudo bem?")</code> / <code>print("Olá")</code></li>
+      <li>B) <code>print("Olá")</code> / <code>print("Tchau")</code> / <code>print("Tudo bem?")</code></li>
+      <li>C) <code>print("Olá")</code> / <code>print("Tudo bem?")</code> / <code>print("Tchau")</code></li>
+      <li>D) <code>print("Tudo bem?")</code> / <code>print("Olá")</code> / <code>print("Tchau")</code></li>
+    </ul>
+    <p>Resposta: <strong>C</strong> — o Python executa de cima para baixo.</p>
+
+    <h2>Questão 2 (Aula 1 — comentário)</h2>
+    <p>O que o Python faz com esta linha? <code># Este é meu programa</code></p>
+    <ul>
+      <li>A) Mostra o texto na tela</li>
+      <li>B) Guarda o texto em uma variável</li>
+      <li>C) Ignora a linha, porque é um comentário</li>
+      <li>D) Dá erro</li>
+    </ul>
+    <p>Resposta: <strong>C</strong> — <code>#</code> inicia um comentário.</p>
+
+    <h2>Questão 3 (Aula 2 — variável)</h2>
+    <p>Qual valor aparece na tela?</p>
+    <pre><code>nome = "Ana"
+nome = "Bia"
+print(nome)</code></pre>
+    <ul>
+      <li>A) <code>Ana</code></li>
+      <li>B) <code>Bia</code></li>
+      <li>C) <code>Ana Bia</code></li>
+      <li>D) <code>nome</code></li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — a variável fica com o último valor atribuído.</p>
+
+    <h2>Questão 4 (Aula 2 — texto)</h2>
+    <p>Qual linha guarda corretamente um texto em uma variável?</p>
+    <ul>
+      <li>A) <code>cidade = Belo Horizonte</code></li>
+      <li>B) <code>cidade = "Belo Horizonte"</code></li>
+      <li>C) <code>cidade = # Belo Horizonte</code></li>
+      <li>D) <code>"cidade" = Belo Horizonte</code></li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — texto precisa de aspas.</p>
+
+    <h2>Questão 5 (Aula 3 — decisão)</h2>
+    <p>O que aparece na tela?</p>
+    <pre><code>idade = 12
+if idade &gt; 10:
+    print("Pode jogar!")
+else:
+    print("Ainda não pode jogar!")</code></pre>
+    <ul>
+      <li>A) <code>Pode jogar!</code></li>
+      <li>B) <code>Ainda não pode jogar!</code></li>
+      <li>C) <code>12</code></li>
+      <li>D) Nada aparece</li>
+    </ul>
+    <p>Resposta: <strong>A</strong> — 12 é maior que 10.</p>
+
+    <h2>Questão 6 (Aula 3 — indentação)</h2>
+    <p>O que está faltando para este código funcionar como esperado?</p>
+    <pre><code>pontos = 15
+if pontos &gt; 10:
+print("Ganhou")</code></pre>
+    <ul>
+      <li>A) Falta aspas no número</li>
+      <li>B) Falta recuar (indentar) a linha do <code>print</code></li>
+      <li>C) Falta o símbolo <code>#</code></li>
+      <li>D) Falta criar a variável <code>print</code></li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — a linha dentro do <code>if</code> precisa estar indentada.</p>
+
+    <h2>Questão 7 (Aula 4 — range)</h2>
+    <p>Quantas vezes a mensagem "Oi!" aparece?</p>
+    <pre><code>for i in range(5):
+    print("Oi!")</code></pre>
+    <ul>
+      <li>A) 4 vezes</li>
+      <li>B) 5 vezes</li>
+      <li>C) 6 vezes</li>
+      <li>D) 1 vez</li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — <code>range(5)</code> repete o bloco 5 vezes.</p>
+
+    <h2>Questão 8 (Aula 4 — sequência do range)</h2>
+    <p>Quais números este código mostra?</p>
+    <pre><code>for numero in range(1, 4):
+    print(numero)</code></pre>
+    <ul>
+      <li>A) <code>1 2 3 4</code></li>
+      <li>B) <code>1 2 3</code></li>
+      <li>C) <code>0 1 2 3</code></li>
+      <li>D) <code>2 3 4</code></li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — <code>range(1, 4)</code> vai até antes do 4.</p>
+
+    <h2>Questão 9 (Aula 5 — chamada de função)</h2>
+    <p>Este código não mostra nada na tela. O que falta?</p>
+    <pre><code>def ola():
+    print("Olá!")</code></pre>
+    <ul>
+      <li>A) Faltou escrever <code>print("Olá!")</code> de novo</li>
+      <li>B) Faltou chamar a função com <code>ola()</code></li>
+      <li>C) Faltou apagar <code>def</code></li>
+      <li>D) Faltou usar aspas em <code>ola</code></li>
+    </ul>
+    <p>Resposta: <strong>B</strong> — definir não executa; é preciso chamar.</p>
+
+    <h2>Questão 10 (Aula 5 — revisão geral)</h2>
+    <p>O que aparece na tela?</p>
+    <pre><code>def mostrar_dobro(numero):
+    print(numero * 2)
+
+mostrar_dobro(4)</code></pre>
+    <ul>
+      <li>A) <code>4</code></li>
+      <li>B) <code>6</code></li>
+      <li>C) <code>8</code></li>
+      <li>D) <code>numero * 2</code></li>
+    </ul>
+    <p>Resposta: <strong>C</strong> — 4 × 2 = 8.</p>
+
+    <h2>Encerramento (aprovado — 70% ou mais)</h2>
+    <p>Conseguimos! A Py encontrou a toca e finalmente chegou em casa! Ela agradece por toda a ajuda e por você ter aprendido programação junto com ela.</p>
+    <p>Você concluiu o curso e recebeu o <strong>Certificado de Participação</strong> (carga horária aproximada: 2 horas). Essa aventura terminou, mas sua jornada como programador está apenas começando. Parabéns!</p>
+
+    <h2>Encerramento (abaixo de 70%)</h2>
+    <p>A Py está quase chegando em casa! Alguns desafios ainda precisam de um pouco mais de atenção, mas não tem problema: errar faz parte do aprendizado.</p>
+    <p>Revise as aulas e tente novamente quando quiser. A Py acredita que vocês conseguem!</p>
+
+    <p><a href="index.html">Voltar para o início</a></p>
+  </body>
+</html>
