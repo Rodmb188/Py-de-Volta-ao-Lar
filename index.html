@@ -4,37 +4,218 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Py: de Volta ao Lar</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>Py: de Volta ao Lar</h1>
-    <p>Um curso simples para aprender lógica de programação com Python.</p>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h2>Sobre o projeto</h2>
-    <p>Este projeto foi criado para ensinar programação para crianças e adolescentes de 10 a 14 anos.</p>
-    <p>Ao longo das aulas, você vai aprender conceitos básicos de Python e resolver desafios.</p>
+    <!-- ============ CABEÇALHO ============ -->
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>A história da Py</h2>
-    <p>Py é uma cobrinha verde e curiosa. Ela saiu para explorar e acabou se perdendo.</p>
-    <p>Agora, Py quer voltar para a sua toca. Para ajudar, você vai aprender programação junto com ela.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li>
+            <a class="menu-link" href="index.html" aria-current="page">Início</a>
+          </li>
 
-    <h2>Aulas</h2>
+          <!-- Item com submenu: o botão abre e fecha a lista de aulas -->
+          <li class="menu-item-aulas">
+            <button
+              class="menu-link menu-botao"
+              id="botao-aulas"
+              type="button"
+              aria-expanded="false"
+              aria-controls="submenu-aulas"
+            >
+              Aulas
+            </button>
 
-    <h3><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></h3>
-    <p>Aprenda como dar instruções na ordem certa.</p>
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
 
-    <h3><a href="aula2.html">Aula 2 - Variáveis</a></h3>
-    <p>Aprenda como guardar informações.</p>
+          <li>
+            <a class="menu-link" href="prova.html">Desafio final</a>
+          </li>
+        </ul>
+      </nav>
 
-    <h3><a href="aula3.html">Aula 3 - Decisões</a></h3>
-    <p>Aprenda como o programa escolhe caminhos com se e senão.</p>
+      <div class="perfil">
+        <span class="perfil-ola" id="perfil-ola">Olá, visitante</span>
+        <!-- Troque o emoji por <img src="..." alt=""> quando tiver as ilustrações -->
+        <button
+          class="avatar"
+          id="botao-perfil"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="Escolher apelido e avatar"
+        >
+          <span id="avatar-icone" aria-hidden="true">&#128013;</span>
+        </button>
+      </div>
+    </header>
 
-    <h3><a href="aula4.html">Aula 4 - Repetições</a></h3>
-    <p>Aprenda como repetir instruções sem escrever tudo de novo.</p>
+    <!-- ============ CONTEÚDO PRINCIPAL ============ -->
+    <main class="pagina" id="conteudo">
+      <div class="cabecalho-pagina">
+        <h1>O caminho de volta para casa</h1>
+        <p class="subtitulo">
+          Cinco aulas e um desafio final separam a Py da toca. Clique em um ponto do mapa para começar.
+        </p>
+      </div>
 
-    <h3><a href="aula5.html">Aula 5 - Funções</a></h3>
-    <p>Aprenda como criar comandos que podem ser usados de novo.</p>
+      <div class="colunas">
+        <!-- Coluna esquerda: o mapa -->
+        <section class="coluna-mapa" aria-label="Mapa do curso">
+          <div class="mapa" id="mapa">
+            <ol class="trilha">
+              <li class="checkpoint" data-tipo="aula" data-numero="1">
+                <a class="checkpoint-link" href="aula1.html">
+                  <span class="checkpoint-numero">1</span>
+                  <span class="checkpoint-titulo">Sequência e primeiro programa</span>
+                  <span class="checkpoint-status">Comece por aqui</span>
+                </a>
+              </li>
 
-    <h3><a href="prova.html">Prova final</a></h3>
-    <p>Ajude a Py a chegar na toca com o que você aprendeu.</p>
+              <li class="checkpoint" data-tipo="aula" data-numero="2">
+                <a class="checkpoint-link" href="aula2.html">
+                  <span class="checkpoint-numero">2</span>
+                  <span class="checkpoint-titulo">Variáveis: guardando informações</span>
+                  <span class="checkpoint-status">Abrir aula</span>
+                </a>
+              </li>
+
+              <li class="checkpoint" data-tipo="aula" data-numero="3">
+                <a class="checkpoint-link" href="aula3.html">
+                  <span class="checkpoint-numero">3</span>
+                  <span class="checkpoint-titulo">Decisão: se / senão</span>
+                  <span class="checkpoint-status">Abrir aula</span>
+                </a>
+              </li>
+
+              <li class="checkpoint" data-tipo="aula" data-numero="4">
+                <a class="checkpoint-link" href="aula4.html">
+                  <span class="checkpoint-numero">4</span>
+                  <span class="checkpoint-titulo">Repetição: laços</span>
+                  <span class="checkpoint-status">Abrir aula</span>
+                </a>
+              </li>
+
+              <li class="checkpoint" data-tipo="aula" data-numero="5">
+                <a class="checkpoint-link" href="aula5.html">
+                  <span class="checkpoint-numero">5</span>
+                  <span class="checkpoint-titulo">Funções e revisão</span>
+                  <span class="checkpoint-status">Abrir aula</span>
+                </a>
+              </li>
+
+              <li class="checkpoint checkpoint-desafio" data-tipo="desafio">
+                <a class="checkpoint-link" href="prova.html">
+                  <span class="checkpoint-numero">&#127937;</span>
+                  <span class="checkpoint-titulo">Desafio final</span>
+                  <span class="checkpoint-status">Abrir desafio</span>
+                </a>
+              </li>
+            </ol>
+
+            <button
+              class="mapa-expandir"
+              id="botao-expandir"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mapa"
+            >
+              Expandir mapa
+            </button>
+          </div>
+        </section>
+
+        <!-- Coluna direita: a Py -->
+        <aside class="coluna-py" aria-labelledby="titulo-py">
+          <h2 class="sr-only" id="titulo-py">Onde a Py está agora</h2>
+
+          <div class="py-caixa">
+            <div class="py-figura" role="img" aria-label="Ilustração da Py, a cobrinha verde">
+              <span class="py-figura-emoji" aria-hidden="true">&#128013;</span>
+              <span class="py-figura-legenda" aria-hidden="true">Ilustração da Py</span>
+            </div>
+
+            <p class="py-texto" id="py-texto">
+              A Py está parada na entrada da floresta, sem saber qual caminho seguir. Cada aula ensina um
+              pedacinho de programação que aproxima ela da toca.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ============ SOBRE O PROJETO ============ -->
+    <section class="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre o projeto</h2>
+      <p>
+        Este curso foi criado para ensinar lógica de programação com Python para crianças e adolescentes de
+        10 a 14 anos. A ideia é simples: aprender programando, sem decoreba e sem medo de errar.
+      </p>
+      <p>
+        A Py é uma cobrinha verde e curiosa. Ela saiu para explorar a floresta, se perdeu e agora quer voltar
+        para a sua toca. Em cada aula você aprende um conceito novo e usa esse conhecimento para abrir o
+        próximo trecho do caminho.
+      </p>
+    </section>
+
+    <footer class="rodape">
+      <p>Py: de Volta ao Lar &mdash; projeto de extensão comunitária.</p>
+    </footer>
+
+    <!-- ============ ESTRUTURAS QUE APARECEM SOB DEMANDA ============ -->
+    <div class="overlay" id="overlay" hidden></div>
+
+    <dialog class="dialogo" id="dialogo-perfil" aria-labelledby="titulo-dialogo">
+      <form class="dialogo-form" id="form-perfil" method="dialog">
+        <h2 id="titulo-dialogo">Quem está explorando?</h2>
+        <p class="dialogo-texto">
+          Escolha um apelido (só o apelido, nada de nome completo) e um bichinho para te acompanhar.
+        </p>
+
+        <label class="campo">
+          <span>Seu apelido</span>
+          <input
+            id="campo-apelido"
+            name="apelido"
+            type="text"
+            maxlength="12"
+            autocomplete="off"
+            placeholder="Ex.: PyFã"
+          >
+        </label>
+
+        <fieldset class="avatares">
+          <legend>Escolha seu avatar</legend>
+          <div class="avatares-grade">
+            <button class="avatar-opcao" type="button" data-avatar="&#128013;" aria-pressed="true" aria-label="Cobrinha">&#128013;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#128034;" aria-pressed="false" aria-label="Tartaruga">&#128034;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#129418;" aria-pressed="false" aria-label="Raposa">&#129418;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#128060;" aria-pressed="false" aria-label="Panda">&#128060;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#128056;" aria-pressed="false" aria-label="Sapo">&#128056;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#128029;" aria-pressed="false" aria-label="Abelha">&#128029;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#129417;" aria-pressed="false" aria-label="Coruja">&#129417;</button>
+            <button class="avatar-opcao" type="button" data-avatar="&#128040;" aria-pressed="false" aria-label="Coala">&#128040;</button>
+          </div>
+        </fieldset>
+
+        <div class="dialogo-acoes">
+          <button class="botao botao-secundario" type="button" id="botao-depois">Agora não</button>
+          <button class="botao botao-primario" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
   </body>
 </html>
