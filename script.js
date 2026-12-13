@@ -51,11 +51,11 @@ const campoApelido = $("#campo-apelido");
 const botaoPerfil = $("#botao-perfil");
 
 let perfil = ler(CHAVE_PERFIL, null);
-let avatarEscolhido = perfil ? perfil.avatar : "\u{1F40D}";
+let avatarEscolhido = (perfil && perfil.avatar) || "\u{1F40D}";
 
 function pintarPerfil() {
   const apelido = perfil && perfil.apelido ? perfil.apelido : "";
-  $("#perfil-ola").textContent = apelido ? "Olá, " + apelido : "Olá, visitante";
+  $("#perfil-apelido").textContent = apelido || "visitante";
   $("#avatar-icone").textContent = avatarEscolhido;
 
   $$(".avatar-opcao").forEach((botao) => {
@@ -90,6 +90,13 @@ $("#form-perfil").addEventListener("submit", (evento) => {
 });
 
 $("#botao-depois").addEventListener("click", () => {
+  /* "Agora não" guarda um perfil de visitante para o convite
+     não reaparecer a cada página aberta. */
+  if (!perfil) {
+    perfil = { apelido: "visitante", avatar: avatarEscolhido };
+    salvar(CHAVE_PERFIL, perfil);
+  }
+  pintarPerfil();
   dialogo.close();
 });
 

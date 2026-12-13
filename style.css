@@ -203,11 +203,19 @@ h3 {
 }
 
 .perfil-ola {
-  max-width: 12ch;
-  overflow: hidden;
   font-size: 0.95rem;
   font-weight: 600;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Só o apelido é limitado (12 caracteres). "Olá, " nunca é cortado. */
+.perfil-apelido {
+  display: inline-block;
+  max-width: 12ch;
+  overflow: hidden;
   text-overflow: ellipsis;
+  vertical-align: bottom;
   white-space: nowrap;
 }
 
@@ -716,8 +724,30 @@ h3 {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  /* cabeçalho estreito: a marca encurta, o apelido não estoura a tela */
+  .topo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .marca {
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .perfil-ola {
-    max-width: 9ch;
+    font-size: 0.85rem;
+  }
+
+  .perfil-apelido {
+    max-width: 8ch;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
   }
 }
 
