@@ -4,120 +4,306 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aula 1 - Sequência e primeiro programa</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <p><a href="index.html">Voltar para o início</a> | <a href="aula2.html">Próxima: Aula 2</a></p>
+  <body class="pagina-aula" data-aula="1">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h1>Aula 1 — Sequência e primeiro programa</h1>
+    <!-- ============ CABEÇALHO (igual ao da home) ============ -->
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>Abertura</h2>
-    <p>Olá, futuro programador!</p>
-    <p>Eu sou a Py, uma cobrinha verde e curiosa. Gosto de explorar lugares novos, mas me empolguei demais em uma aventura e acabei me perdendo! Agora quero encontrar o caminho de volta para a minha toca. Você pode me ajudar?</p>
-    <p>Para começar, precisamos aprender como dar instruções na ordem certa. Vamos nessa?</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li>
+            <a class="menu-link" href="index.html">Início</a>
+          </li>
 
-    <h2>O que é programação?</h2>
-    <p>Programar é dar instruções para um computador realizar tarefas.</p>
-    <p>Imagine que a Py quer sair para explorar e precisa arrumar a mochila. Você não pode simplesmente dizer "arrume a mochila" e esperar que ela saiba o que fazer. É necessário explicar cada passo:</p>
-    <ol>
-      <li>Abra a mochila.</li>
-      <li>Coloque o mapa dentro dela.</li>
-      <li>Coloque a lanterna dentro dela.</li>
-      <li>Feche a mochila.</li>
-      <li>Pronto! A mochila está pronta.</li>
-    </ol>
-    <p>Percebeu algo importante? A ordem das instruções faz diferença!</p>
-    <p>Se a Py tentar colocar o mapa antes de abrir a mochila, ou esquecer alguma etapa, o resultado não vai ser o esperado.</p>
-    <p>Com os computadores acontece a mesma coisa: eles seguem as instruções na ordem em que foram escritas.</p>
+          <li class="menu-item-aulas">
+            <button
+              class="menu-link menu-botao menu-ativo"
+              id="botao-aulas"
+              type="button"
+              aria-expanded="false"
+              aria-controls="submenu-aulas"
+            >
+              Aulas
+            </button>
 
-    <h2>Conhecendo o Python</h2>
-    <p>Para ensinar o computador, utilizamos uma linguagem de programação. Neste curso, vamos aprender o básico de uma linguagem chamada Python.</p>
-    <p>Nosso primeiro comando será <code>print()</code>.</p>
-    <p>Esse comando serve para mostrar uma mensagem na tela.</p>
-    <pre><code>print("Olá, mundo!")</code></pre>
-    <p>Resultado:</p>
-    <pre><code>Olá, mundo!</code></pre>
-    <p>Vamos entender cada parte:</p>
-    <ul>
-      <li><code>print</code>: mostra algo na tela.</li>
-      <li><code>()</code>: indicam o conteúdo que será usado pelo comando.</li>
-      <li><code>"Olá, mundo!"</code>: é a mensagem que queremos mostrar.</li>
-      <li>As aspas indicam que estamos escrevendo um texto. Na programação, chamamos esse tipo de informação de <em>string</em>.</li>
-    </ul>
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html" aria-current="page">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
 
-    <h2>Executando várias instruções</h2>
-    <p>Podemos escrever vários comandos em um mesmo programa.</p>
-    <pre><code># Meu primeiro programa
+          <li>
+            <a class="menu-link" href="prova.html">Desafio final</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="perfil">
+        <p class="perfil-ola">Olá, <span class="perfil-apelido" id="perfil-apelido">visitante</span></p>
+        <span class="avatar avatar-fixo" aria-hidden="true"><span id="avatar-icone">&#128013;</span></span>
+      </div>
+    </header>
+
+    <div class="aula-layout">
+      <!-- ============ ÍNDICE ============ -->
+      <nav class="aula-indice" aria-label="Nesta aula">
+        <p class="indice-titulo">Nesta aula</p>
+        <ol class="indice-secoes">
+          <li><a href="#abertura" aria-current="true">Abertura</a></li>
+          <li><a href="#programacao">O que é programação?</a></li>
+          <li><a href="#python">Conhecendo o Python</a></li>
+          <li><a href="#varias">Várias instruções</a></li>
+          <li><a href="#erros">Cuidado com os erros</a></li>
+          <li><a href="#praticar">Hora de praticar</a></li>
+          <li><a href="#fechamento">Fechamento</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ CONTEÚDO ============ -->
+      <main class="aula-conteudo" id="conteudo">
+        <p class="aula-etiqueta">Aula 1 de 5</p>
+        <h1>Sequência e primeiro programa</h1>
+        <h2 id="abertura">Abertura</h2>
+        <p>Olá, futuro programador!</p>
+        <p>
+          Eu sou a Py, uma cobrinha verde e curiosa. Gosto de explorar lugares novos, mas me empolguei demais
+          em uma aventura e acabei me perdendo! Agora quero encontrar o caminho de volta para a minha toca.
+          Você pode me ajudar?
+        </p>
+        <p>Para começar, precisamos aprender como dar instruções na ordem certa. Vamos nessa?</p>
+
+        <h2 id="programacao">O que é programação?</h2>
+        <p>Programar é dar instruções para um computador realizar tarefas.</p>
+        <p>
+          Imagine que a Py quer sair para explorar e precisa arrumar a mochila. Você não pode simplesmente
+          dizer "arrume a mochila" e esperar que ela saiba o que fazer. É necessário explicar cada passo:
+        </p>
+        <ol>
+          <li>Abra a mochila.</li>
+          <li>Coloque o mapa dentro dela.</li>
+          <li>Coloque a lanterna dentro dela.</li>
+          <li>Feche a mochila.</li>
+          <li>Pronto! A mochila está pronta.</li>
+        </ol>
+        <p>Percebeu algo importante? A ordem das instruções faz diferença!</p>
+        <p>
+          Se a Py tentar colocar o mapa antes de abrir a mochila, ou esquecer alguma etapa, o resultado não
+          vai ser o esperado.
+        </p>
+        <p>
+          Com os computadores acontece a mesma coisa: eles seguem as instruções na ordem em que foram
+          escritas.
+        </p>
+
+        <div class="nota">
+          <p><strong>Guarde isto:</strong> o computador não adivinha. Ele executa exatamente o que está escrito, uma linha depois da outra.</p>
+        </div>
+
+        <h2 id="python">Conhecendo o Python</h2>
+        <p>
+          Para ensinar o computador, utilizamos uma linguagem de programação. Neste curso, vamos aprender o
+          básico de uma linguagem chamada Python.
+        </p>
+        <p>Nosso primeiro comando será <code>print()</code>. Esse comando serve para mostrar uma mensagem na tela.</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>print("Olá, mundo!")</code></pre>
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>Olá, mundo!</code></pre>
+
+        <p>Vamos entender cada parte:</p>
+        <ul>
+          <li><code>print</code>: mostra algo na tela.</li>
+          <li><code>()</code>: indicam o conteúdo que será usado pelo comando.</li>
+          <li><code>"Olá, mundo!"</code>: é a mensagem que queremos mostrar.</li>
+          <li>
+            As aspas indicam que estamos escrevendo um texto. Na programação, chamamos esse tipo de
+            informação de <em>string</em>.
+          </li>
+        </ul>
+
+        <h2 id="varias">Executando várias instruções</h2>
+        <p>Podemos escrever vários comandos em um mesmo programa.</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code># Meu primeiro programa
 print("Oi! Meu nome é Py.")
 print("Eu vou aprender programação.")
 print("Vamos juntos!")</code></pre>
-    <p>Resultado:</p>
-    <pre><code>Oi! Meu nome é Py.
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>Oi! Meu nome é Py.
 Eu vou aprender programação.
 Vamos juntos!</code></pre>
-    <p>O computador executou cada linha de cima para baixo.</p>
-    <p>A primeira linha tem o símbolo <code>#</code>. Tudo o que vem depois dele, naquela linha, é um comentário. O Python ignora essa parte durante a execução. Comentários servem para deixar observações no código.</p>
 
-    <h2>Cuidado com os erros!</h2>
-    <p>Observe:</p>
-    <pre><code>print("Olá, mundo!)</code></pre>
-    <p>Faltou fechar as aspas. O Python precisa das duas aspas para entender onde o texto começa e termina.</p>
-    <p>Forma correta:</p>
-    <pre><code>print("Olá, mundo!")</code></pre>
-    <p>Errar faz parte de aprender a programar!</p>
+        <p>O computador executou cada linha de cima para baixo.</p>
+        <p>
+          A primeira linha tem o símbolo <code>#</code>. Tudo o que vem depois dele, naquela linha, é um
+          comentário. O Python ignora essa parte durante a execução. Comentários servem para deixar
+          observações no código.
+        </p>
 
-    <h2>Hora de praticar</h2>
-    <p>Agora é sua vez de ajudar a Py a dar os primeiros passos no caminho de volta.</p>
+        <h2 id="erros">Cuidado com os erros</h2>
+        <p>Observe:</p>
+        <pre><code>print("Olá, mundo!)</code></pre>
+        <p>
+          Faltou fechar as aspas. O Python precisa das duas aspas para entender onde o texto começa e
+          termina.
+        </p>
 
-    <h3>Desafio 1 — Montar a ordem</h3>
-    <p>A Py quer se apresentar para você. Organize as mensagens na ordem correta para que ela consiga contar um pouco sobre si mesma.</p>
-    <p>Peças:</p>
-    <ul>
-      <li><code>print("Vamos aprender juntos!")</code></li>
-      <li><code>print("Oi! Meu nome é Py.")</code></li>
-      <li><code>print("Eu vou aprender programação.")</code></li>
-    </ul>
-    <p>Resposta correta:</p>
-    <pre><code>print("Oi! Meu nome é Py.")
-print("Eu vou aprender programação.")
-print("Vamos aprender juntos!")</code></pre>
+        <p class="rotulo-exemplo">Forma correta</p>
+        <pre><code>print("Olá, mundo!")</code></pre>
+        <p>Errar faz parte de aprender a programar!</p>
 
-    <h3>Desafio 2 — Completar a peça</h3>
-    <p>A Py quer deixar uma mensagem para você. Complete o código para mostrar <code>Olá, mundo!</code> na tela.</p>
-    <pre><code>print( [ ? ] )</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>"Olá, mundo!"</code></li>
-      <li>B) <code>Olá, mundo!</code></li>
-      <li>C) <code>"Olá, mundo!</code></li>
-      <li>D) <code># Olá, mundo!</code></li>
-    </ul>
-    <p>Resposta correta: <strong>A</strong></p>
+        <h2 id="praticar">Hora de praticar</h2>
+        <p>Agora é sua vez de ajudar a Py a dar os primeiros passos no caminho de volta.</p>
+        <p class="desafio-contador" id="desafio-contador" role="status">0 de 3 desafios concluídos</p>
 
-    <h3>Desafio 3 — Prever a saída</h3>
-    <p>A Py encontrou duas mensagens no caminho. O que aparece na tela quando este código é executado?</p>
-    <pre><code>print("Bom dia")
+        <!-- ---------- Desafio 1: montar a ordem ---------- -->
+        <section class="desafio" data-tipo="ordem" data-numero="1">
+          <h3>Desafio 1 — Montar a ordem</h3>
+          <p>
+            A Py quer se apresentar para você. Clique nas peças na ordem correta para que ela consiga contar
+            um pouco sobre si mesma.
+          </p>
+
+          <p class="desafio-rotulo">Peças</p>
+          <div class="ordem-bandeja" data-papel="bandeja">
+            <button class="peca" type="button" data-ordem="2">print("Eu vou aprender programação.")</button>
+            <button class="peca" type="button" data-ordem="1">print("Oi! Meu nome é Py.")</button>
+            <button class="peca" type="button" data-ordem="3">print("Vamos aprender juntos?")</button>
+          </div>
+
+          <p class="desafio-rotulo">Seu programa</p>
+          <div class="ordem-resposta" data-papel="resposta" aria-live="polite">
+            <p class="ordem-vazio">As peças escolhidas aparecem aqui. Clique numa peça da lista para colocar, e na peça de novo para devolver.</p>
+          </div>
+
+          <button class="botao botao-primario" type="button" data-papel="conferir" disabled>Conferir ordem</button>
+
+          <p class="dica" hidden>
+            Comece pela apresentação da Py. Depois vem o que ela vai aprender e, por último, o convite para
+            vocês seguirem juntos.
+          </p>
+          <p class="explicacao" hidden>
+            O computador executa de cima para baixo. Então a ordem dos print() é exatamente a ordem em que
+            as mensagens aparecem na tela.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- ---------- Desafio 2: completar a peça ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="2">
+          <h3>Desafio 2 — Completar a peça</h3>
+          <p>
+            A Py quer deixar uma mensagem para você. Complete o código para mostrar <code>Olá, mundo!</code>
+            na tela.
+          </p>
+
+          <pre><code>print( [ ? ] )</code></pre>
+
+          <div class="opcoes">
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">A</span> <code>"Olá, mundo!"</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">B</span> <code>Olá, mundo!</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>"Olá, mundo!</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> <code># Olá, mundo!</code>
+            </button>
+          </div>
+
+          <p class="dica" hidden>
+            O texto precisa estar entre aspas, e as duas aspas precisam ser fechadas. Uma aspa sozinha não
+            forma uma string.
+          </p>
+          <p class="explicacao" hidden>
+            As aspas marcam onde o texto começa e termina. Sem as duas, o Python não entende que aquilo é
+            uma string.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- ---------- Desafio 3: prever a saída ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="3">
+          <h3>Desafio 3 — Prever a saída</h3>
+          <p>A Py encontrou duas mensagens no caminho. O que aparece na tela quando este código é executado?</p>
+
+          <pre><code>print("Bom dia")
 print("Boa noite")</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>Boa noite</code> e depois <code>Bom dia</code></li>
-      <li>B) <code>Bom dia</code> e depois <code>Boa noite</code></li>
-      <li>C) Só <code>Bom dia</code></li>
-      <li>D) Nada aparece</li>
-    </ul>
-    <p>Resposta correta: <strong>B</strong></p>
 
-    <h2>Fechamento</h2>
-    <p>Muito bem! Você ajudou a Py a dar os primeiros passos na jornada. Agora ela já sabe que as instruções precisam seguir uma ordem para tudo funcionar.</p>
-    <p>Hoje aprendemos:</p>
-    <ul>
-      <li>Programar é ensinar o computador por meio de instruções.</li>
-      <li>Um programa executa os comandos em sequência.</li>
-      <li><code>print()</code> mostra mensagens na tela.</li>
-      <li>As aspas indicam um texto (string).</li>
-      <li><code>#</code> cria um comentário que o Python ignora.</li>
-    </ul>
-    <p>Ainda temos um caminho pela frente, mas já começamos a avançar!</p>
+          <div class="opcoes">
+            <button class="opcao" type="button">
+              <span class="opcao-letra">A</span> <code>Boa noite</code> e depois <code>Bom dia</code>
+            </button>
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">B</span> <code>Bom dia</code> e depois <code>Boa noite</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> Só <code>Bom dia</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> Nada aparece
+            </button>
+          </div>
 
-    <p><a href="index.html">Voltar para o início</a> | <a href="aula2.html">Próxima: Aula 2</a></p>
+          <p class="dica" hidden>
+            O código é lido de cima para baixo, igual a uma receita. Qual print() está na primeira linha?
+          </p>
+          <p class="explicacao" hidden>
+            A primeira linha do programa aparece primeiro. Por isso "Bom dia" vem antes de "Boa noite".
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <h2 id="fechamento">Fechamento</h2>
+        <p>
+          Muito bem! Você ajudou a Py a dar os primeiros passos na jornada. Agora ela já sabe que as
+          instruções precisam seguir uma ordem para tudo funcionar.
+        </p>
+        <p>Hoje aprendemos:</p>
+        <ul>
+          <li>Programar é ensinar o computador por meio de instruções.</li>
+          <li>Um programa executa os comandos em sequência.</li>
+          <li><code>print()</code> mostra mensagens na tela.</li>
+          <li>As aspas indicam um texto (string).</li>
+          <li><code>#</code> cria um comentário que o Python ignora.</li>
+        </ul>
+        <p>Ainda temos um caminho pela frente, mas já começamos a avançar!</p>
+
+        <!-- aparece quando os 3 desafios da aula forem concluídos -->
+        <div class="aula-concluida" id="aula-concluida" hidden>
+          <h2>Aula 1 concluída!</h2>
+          <p>
+            A Py avançou um trecho do caminho. Na próxima aula ela aprende a guardar informações em
+            variáveis.
+          </p>
+          <p class="aula-acoes">
+            <a class="botao botao-primario" href="aula2.html">Ir para a Aula 2</a>
+            <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+          </p>
+        </div>
+
+        <nav class="aula-nav" aria-label="Navegação entre aulas">
+          <a class="botao botao-secundario" href="index.html">Início</a>
+          <a class="botao botao-primario" href="aula2.html">Próxima: Aula 2</a>
+        </nav>
+      </main>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="aula.js"></script>
   </body>
 </html>

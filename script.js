@@ -1,5 +1,5 @@
 /* =========================================================
-   Py: de Volta ao Lar — script da página inicial
+   Script da página inicial do site Py: de Volta ao Lar.
 
    O que este arquivo faz (em ordem):
    1. Lê e salva o perfil (apelido + avatar) no próprio navegador
@@ -107,34 +107,7 @@ if (!perfil) {
   abrirDialogo();
 }
 
-/* ---------- 3. Submenu "Aulas" ---------- */
-
-const botaoAulas = $("#botao-aulas");
-
-function fecharSubmenu() {
-  botaoAulas.setAttribute("aria-expanded", "false");
-}
-
-botaoAulas.addEventListener("click", () => {
-  const aberto = botaoAulas.getAttribute("aria-expanded") === "true";
-  botaoAulas.setAttribute("aria-expanded", String(!aberto));
-});
-
-/* clique fora do menu fecha */
-document.addEventListener("click", (evento) => {
-  if (!evento.target.closest(".menu-item-aulas")) {
-    fecharSubmenu();
-  }
-});
-
-/* Esc fecha (sem atrapalhar o diálogo) */
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") {
-    fecharSubmenu();
-  }
-});
-
-/* ---------- 4. Mapa expansível ---------- */
+/* ---------- 3. Mapa expansível ---------- */
 
 const mapa = $("#mapa");
 const overlay = $("#overlay");
@@ -222,7 +195,7 @@ mapa.addEventListener("click", (evento) => {
 
 overlay.addEventListener("click", fecharMapa);
 
-/* ---------- 5. Progresso e estados dos checkpoints ---------- */
+/* ---------- 4. Progresso e estados dos checkpoints ---------- */
 
 const statusAula = {
   concluido: "Concluída",
@@ -246,7 +219,7 @@ const textosPy = [
   "A Py chegou a uma bifurcação. Agora ela consegue escolher o caminho com se e senão, em vez de seguir sempre em frente.",
   "O caminho tem muitas pedras repetidas. A Py aprendeu a repetir o mesmo comando sem escrever tudo de novo, e avança mais rápido.",
   "A Py enxerga a toca no horizonte. Ela guardou os melhores comandos em funções e agora só precisa juntar tudo no desafio final.",
-  "A Py está em casa. Ela atravessou a floresta com sequência, variáveis, decisões, repetições e funções — e você foi com ela.",
+  "A Py está em casa. Ela atravessou a floresta com sequência, variáveis, decisões, repetições e funções, e você foi com ela.",
 ];
 
 function pintarProgresso() {
