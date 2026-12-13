@@ -251,8 +251,14 @@ function pintarProgresso() {
     item.dataset.estado = estado;
 
     const legenda = item.querySelector(".checkpoint-status");
-    legenda.textContent =
-      item.dataset.tipo === "desafio" ? statusDesafio[estado] : statusAula[estado];
+    if (item.dataset.tipo === "desafio") {
+      legenda.textContent = statusDesafio[estado];
+    } else if (estado === "atual" && concluidas.length > 0) {
+      /* já concluiu pelo menos uma aula: a próxima é continuação, não início */
+      legenda.textContent = "Continuar";
+    } else {
+      legenda.textContent = statusAula[estado];
+    }
 
     if (estado === "bloqueado") {
       link.setAttribute("aria-disabled", "true");

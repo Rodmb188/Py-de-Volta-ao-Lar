@@ -1,0 +1,6 @@
+# Dados pessoais do aluno (nome, RU, e-mail): fica só na máquina, não vai para o GitHub.
+documentos/Termo de Autorização para Participação.docx
+
+# Lixo de sistema
+.DS_Store
+Thumbs.db
