@@ -24,6 +24,16 @@
     try { localStorage.setItem(chave, JSON.stringify(valor)); } catch {}
   }
 
+  const CHAVE_ANDAMENTO = "py:desafio-andamento";
+
+  function estaEmAndamento() {
+    return lerDado(CHAVE_ANDAMENTO, false) === true;
+  }
+
+  function marcarEmAndamento(valor) {
+    salvarDado(CHAVE_ANDAMENTO, !!valor);
+  }
+
   const perfil = lerDado("py:perfil", null);
   const apelidoNoTopo = qs("#perfil-apelido");
   const avatarNoTopo = qs("#avatar-icone");
@@ -247,6 +257,7 @@
       }
     }
 
+    marcarEmAndamento(false);
     mostrarResultado(dados, true);
     atualizarContador();
   }
@@ -268,6 +279,7 @@
   }
 
   function refazer() {
+    marcarEmAndamento(true);
     desafios.forEach(limparDesafio);
     finalizado = false;
     if (botaoConferir) botaoConferir.disabled = false;
@@ -283,6 +295,8 @@
   }
 
   function restaurarUltimo() {
+    if (estaEmAndamento()) return false;
+
     const salvoRegistro = lerDado("py:registro", []);
     const registro = Array.isArray(salvoRegistro) ? salvoRegistro : [];
     const ultimos = registro.filter((r) => r.atividade === "Desafio final" && typeof r.nota === "number");
