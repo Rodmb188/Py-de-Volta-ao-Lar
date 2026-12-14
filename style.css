@@ -1245,3 +1245,167 @@ pre code {
     font-size: 0.78rem;
   }
 }
+
+/* ---------- Desafio final / certificado ---------- */
+.nota-final {
+  font-size: 1.1rem;
+}
+
+.nota-final strong {
+  color: var(--verde-escuro);
+  font-size: 1.6rem;
+}
+
+.resultado-final {
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+}
+
+.bloco-aprovado,
+.bloco-refazer {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.bloco-aprovado {
+  background: var(--acerto-fundo);
+  border-color: var(--py);
+}
+
+.certificado {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: var(--branco);
+  border: 2px solid var(--destaque);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.certificado-selo {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--realce);
+  color: var(--verde-escuro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.certificado-titulo {
+  margin: 0.25rem 0 1rem;
+  color: var(--verde-escuro);
+  font-size: 1.6rem;
+}
+
+.certificado-texto {
+  margin: 0.4rem 0;
+}
+
+.certificado-nome {
+  margin: 0.5rem 0;
+  color: var(--verde-escuro);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.certificado-dados {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.certificado-dados dt {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.certificado-dados dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+.certificado-nota {
+  margin: 1rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+@media print {
+  body.pagina-prova .topo,
+  body.pagina-prova .aula-indice,
+  body.pagina-prova .pular,
+  body.pagina-prova .aula-nav,
+  body.pagina-prova .desafio,
+  body.pagina-prova .desafio-contador,
+  body.pagina-prova #abertura,
+  body.pagina-prova #abertura + p,
+  body.pagina-prova #regras,
+  body.pagina-prova #regras + ul,
+  body.pagina-prova #questoes,
+  body.pagina-prova #resultado,
+  body.pagina-prova #nota-texto,
+  body.pagina-prova .nota-final,
+  body.pagina-prova .bloco-refazer,
+  body.pagina-prova .aula-etiqueta,
+  body.pagina-prova h1,
+  body.pagina-prova .resultado-final > h2 {
+    display: none !important;
+  }
+  body.pagina-prova .aula-layout {
+    display: block;
+    padding: 0;
+  }
+  body.pagina-prova .resultado-final,
+  body.pagina-prova .bloco-aprovado {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  body.pagina-prova .certificado {
+    margin: 0;
+  }
+}
+
+/* resposta registrada no desafio final (antes do gabarito) */
+.opcao[data-estado="selecionada"] {
+  background: #eef5fa;
+  border-color: var(--azul);
+}
+
+.opcao[data-estado="selecionada"] .opcao-letra {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--branco);
+}
+
+/* ações do desafio final */
+.acoes-prova {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.nota-rodape {
+  margin: 0.75rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.dialogo-lista {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}

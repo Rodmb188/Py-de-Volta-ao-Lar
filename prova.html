@@ -3,154 +3,328 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Desafio final</title>
+    <title>Desafio final - Py: de Volta ao Lar</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <p><a href="aula5.html">Anterior: Aula 5</a> | <a href="index.html">Voltar para o início</a></p>
+  <body class="pagina-aula pagina-prova">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h1>Desafio final (10 questões — 10 a 15 minutos)</h1>
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>Introdução</h2>
-    <p>Este é o último trecho da jornada da Py! Para encontrar a entrada da toca, precisamos resolver alguns desafios usando tudo o que aprendemos. Leia cada questão com atenção e faça o seu melhor. A Py está contando com a sua ajuda.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li><a class="menu-link" href="index.html">Início</a></li>
+          <li class="menu-item-aulas">
+            <button class="menu-link menu-botao" id="botao-aulas" type="button" aria-expanded="false" aria-controls="submenu-aulas">Aulas</button>
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
+          <li><a class="menu-link menu-ativo" href="prova.html" aria-current="page">Desafio final</a></li>
+        </ul>
+      </nav>
 
-    <h2>Regras</h2>
-    <ul>
-      <li>10 questões (2 por aula).</li>
-      <li>Nota = acertos × 10%.</li>
-      <li><strong>Aprovação:</strong> 70% ou mais (7/10) → mensagem de conclusão + emissão de <strong>Certificado de Participação</strong> (apelido, data, carga horária aproximada: 2 horas).</li>
-      <li><strong>Abaixo de 70%:</strong> mostrar nota, incentivar e permitir tentar de novo (registrar nova tentativa).</li>
-      <li>Feedback por questão: 1ª tentativa errada = dica; 2ª errada = resposta correta com explicação; acerto = explicação curta.</li>
-    </ul>
+      <div class="perfil">
+        <p class="perfil-ola">Olá, <span class="perfil-apelido" id="perfil-apelido">visitante</span></p>
+        <span class="avatar avatar-fixo" aria-hidden="true"><span id="avatar-icone">&#128013;</span></span>
+      </div>
+    </header>
 
-    <h2>Questão 1 (Aula 1 — Sequência)</h2>
-    <p>Qual é a ordem correta para mostrar: "Olá", depois "Tudo bem?", depois "Tchau"?</p>
-    <ul>
-      <li>A) <code>print("Tchau")</code> / <code>print("Tudo bem?")</code> / <code>print("Olá")</code></li>
-      <li>B) <code>print("Olá")</code> / <code>print("Tchau")</code> / <code>print("Tudo bem?")</code></li>
-      <li>C) <code>print("Olá")</code> / <code>print("Tudo bem?")</code> / <code>print("Tchau")</code></li>
-      <li>D) <code>print("Tudo bem?")</code> / <code>print("Olá")</code> / <code>print("Tchau")</code></li>
-    </ul>
-    <p>Resposta: <strong>C</strong>) O Python executa de cima para baixo.</p>
+    <div class="aula-layout">
+      <nav class="aula-indice" aria-label="No Desafio final">
+        <p class="indice-titulo">No desafio</p>
+        <ol class="indice-secoes">
+          <li><a href="#abertura" aria-current="true">Abertura</a></li>
+          <li><a href="#regras">Regras</a></li>
+          <li><a href="#questoes">Questões</a></li>
+          <li><a href="#resultado">Resultado</a></li>
+        </ol>
+      </nav>
 
-    <h2>Questão 2 (Aula 1 — Comentário)</h2>
-    <p>O que o Python faz com esta linha? <code># Este é meu programa</code></p>
-    <ul>
-      <li>A) Mostra o texto na tela</li>
-      <li>B) Guarda o texto em uma variável</li>
-      <li>C) Ignora a linha, porque é um comentário</li>
-      <li>D) Dá erro</li>
-    </ul>
-    <p>Resposta: <strong>C</strong>) <code>#</code> inicia um comentário.</p>
+      <main class="aula-conteudo" id="conteudo">
+        <p class="aula-etiqueta">Desafio final</p>
+        <h1>O último trecho da jornada da Py</h1>
 
-    <h2>Questão 3 (Aula 2 — Variável)</h2>
-    <p>Qual valor aparece na tela?</p>
-    <pre><code>nome = "Ana"
-nome = "Bia"
+        <h2 id="abertura">Abertura</h2>
+        <p>
+          Este é o último trecho da jornada da Py! Para encontrar a entrada da toca, precisamos resolver
+          alguns desafios usando tudo o que aprendemos. Leia cada questão com atenção e faça o seu melhor.
+          A Py está contando com a sua ajuda.
+        </p>
+
+        <h2 id="regras">Regras</h2>
+        <ul>
+          <li>10 questões (2 por aula).</li>
+          <li>Nota = acertos × 10%.</li>
+          <li><strong>Aprovação:</strong> 70% ou mais (7/10). Você recebe o Certificado de Participação.</li>
+          <li><strong>Abaixo de 70%:</strong> você vê a nota, revisa as aulas e pode tentar de novo.</li>
+          <li>Você pode mudar as alternativas antes de conferir. No fim, use o botão "Conferir respostas". O gabarito aparece depois da conferência.</li>
+        </ul>
+
+        <h2 id="questoes">Questões</h2>
+        <p class="desafio-contador" id="desafio-contador" role="status">0 de 10 questões selecionadas</p>
+
+        <!-- Q1 -->
+        <section class="desafio" data-tipo="escolha" data-numero="1">
+          <h3>Questão 1 (Aula 1 — Sequência)</h3>
+          <p>A Py quer falar nesta ordem: "Oi, eu sou a Py", depois "Estou perdida", depois "Achei a toca". Qual é a ordem correta?</p>
+          <div class="opcoes opcoes-codigo">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span><code class="codigo-bloco">print("Achei a toca")
+print("Estou perdida")
+print("Oi, eu sou a Py")</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">B</span><code class="codigo-bloco">print("Oi, eu sou a Py")
+print("Achei a toca")
+print("Estou perdida")</code></button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">C</span><code class="codigo-bloco">print("Oi, eu sou a Py")
+print("Estou perdida")
+print("Achei a toca")</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span><code class="codigo-bloco">print("Estou perdida")
+print("Oi, eu sou a Py")
+print("Achei a toca")</code></button>
+          </div>
+          <p class="dica" hidden>Leia o enunciado de novo: qual mensagem vem primeiro, qual vem no meio e qual vem por último?</p>
+          <p class="explicacao" hidden>O Python executa de cima para baixo, na ordem em que as linhas foram escritas.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- Q2 -->
+        <section class="desafio" data-tipo="escolha" data-numero="2">
+          <h3>Questão 2 (Aula 1 — Comentário)</h3>
+          <p>O que o Python faz com esta linha?</p>
+          <pre><code># Py procurando a toca</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> Mostra o texto na tela</button>
+            <button class="opcao" type="button"><span class="opcao-letra">B</span> Guarda o texto em uma variável</button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">C</span> Ignora a linha, porque é um comentário</button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> Dá erro</button>
+          </div>
+          <p class="dica" hidden>O símbolo # tem um significado especial no Python. Ele transforma a linha em uma anotação.</p>
+          <p class="explicacao" hidden># inicia um comentário.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- Q3 -->
+        <section class="desafio" data-tipo="escolha" data-numero="3">
+          <h3>Questão 3 (Aula 2 — Variável)</h3>
+          <p>A Py encontrou dois amigos no caminho. Qual valor aparece na tela?</p>
+          <pre><code>nome = "Alex"
+nome = "Ian"
 print(nome)</code></pre>
-    <ul>
-      <li>A) <code>Ana</code></li>
-      <li>B) <code>Bia</code></li>
-      <li>C) <code>Ana Bia</code></li>
-      <li>D) <code>nome</code></li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) A variável fica com o último valor atribuído.</p>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> <code>Alex</code></button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> <code>Ian</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> <code>Alex Ian</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> <code>nome</code></button>
+          </div>
+          <p class="dica" hidden>A variável foi alterada depois da primeira atribuição. Qual valor ficou por último?</p>
+          <p class="explicacao" hidden>A variável fica com o último valor atribuído.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 4 (Aula 2 — Texto)</h2>
-    <p>Qual linha guarda corretamente um texto em uma variável?</p>
-    <ul>
-      <li>A) <code>cidade = Belo Horizonte</code></li>
-      <li>B) <code>cidade = "Belo Horizonte"</code></li>
-      <li>C) <code>cidade = # Belo Horizonte</code></li>
-      <li>D) <code>"cidade" = Belo Horizonte</code></li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) Texto precisa de aspas.</p>
+        <!-- Q4 -->
+        <section class="desafio" data-tipo="escolha" data-numero="4">
+          <h3>Questão 4 (Aula 2 — Texto)</h3>
+          <p>A Py quer guardar o lugar para onde está indo. Qual linha guarda corretamente um texto em uma variável?</p>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> <code>lugar = toca</code></button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> <code>lugar = "toca"</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> <code>lugar = # toca</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> <code>"lugar" = toca</code></button>
+          </div>
+          <p class="dica" hidden>Textos em Python precisam de um sinal nas duas pontas. Qual é ele?</p>
+          <p class="explicacao" hidden>Texto precisa de aspas. Sem aspas, o Python acha que toca é outra variável.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 5 (Aula 3 — Decisão)</h2>
-    <p>O que aparece na tela?</p>
-    <pre><code>idade = 12
-if idade &gt; 10:
-    print("Pode jogar!")
+        <!-- Q5 -->
+        <section class="desafio" data-tipo="escolha" data-numero="5">
+          <h3>Questão 5 (Aula 3 — Decisão)</h3>
+          <p>A Py chegou a um portão. O que aparece na tela?</p>
+          <pre><code>pedras = 12
+if pedras &gt; 10:
+    print("Pode passar!")
 else:
-    print("Ainda não pode jogar!")</code></pre>
-    <ul>
-      <li>A) <code>Pode jogar!</code></li>
-      <li>B) <code>Ainda não pode jogar!</code></li>
-      <li>C) <code>12</code></li>
-      <li>D) Nada aparece</li>
-    </ul>
-    <p>Resposta: <strong>A</strong>) 12 é maior que 10.</p>
+    print("Ainda não pode passar.")</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">A</span> <code>Pode passar!</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">B</span> <code>Ainda não pode passar.</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> <code>12</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> Nada aparece</button>
+          </div>
+          <p class="dica" hidden>Compare 12 com 10. A condição pedras &gt; 10 é verdadeira ou falsa?</p>
+          <p class="explicacao" hidden>12 é maior que 10, então o Python executa o bloco do if.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 6 (Aula 3 — Indentação)</h2>
-    <p>O que está faltando para este código funcionar como esperado?</p>
-    <pre><code>pontos = 15
-if pontos &gt; 10:
-print("Ganhou")</code></pre>
-    <ul>
-      <li>A) Falta aspas no número</li>
-      <li>B) Falta recuar (indentar) a linha do <code>print</code></li>
-      <li>C) Falta o símbolo <code>#</code></li>
-      <li>D) Falta criar a variável <code>print</code></li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) A linha dentro do <code>if</code> precisa estar indentada.</p>
+        <!-- Q6 -->
+        <section class="desafio" data-tipo="escolha" data-numero="6">
+          <h3>Questão 6 (Aula 3 — Indentação)</h3>
+          <p>O que está faltando para este código funcionar como esperado?</p>
+          <pre><code>pedras = 15
+if pedras &gt; 10:
+print("Pode passar!")</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> Falta aspas no número</button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> Falta recuar (indentar) a linha do print</button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> Falta o símbolo #</button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> Falta criar a variável print</button>
+          </div>
+          <p class="dica" hidden>O print está logo abaixo do if, mas na mesma coluna. Em Python, o bloco do if precisa de um recuo.</p>
+          <p class="explicacao" hidden>A linha dentro do if precisa estar indentada.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 7 (Aula 4 — range)</h2>
-    <p>Quantas vezes a mensagem "Oi!" aparece?</p>
-    <pre><code>for i in range(5):
-    print("Oi!")</code></pre>
-    <ul>
-      <li>A) 4 vezes</li>
-      <li>B) 5 vezes</li>
-      <li>C) 6 vezes</li>
-      <li>D) 1 vez</li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) <code>range(5)</code> repete o bloco 5 vezes.</p>
+        <!-- Q7 -->
+        <section class="desafio" data-tipo="escolha" data-numero="7">
+          <h3>Questão 7 (Aula 4 — range)</h3>
+          <p>A Py está pulando pedras no riacho. Quantas vezes a mensagem "Pula!" aparece?</p>
+          <pre><code>for i in range(5):
+    print("Pula!")</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> 4 vezes</button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> 5 vezes</button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> 6 vezes</button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> 1 vez</button>
+          </div>
+          <p class="dica" hidden>O número dentro de range() indica quantas repetições acontecem.</p>
+          <p class="explicacao" hidden>range(5) repete o bloco 5 vezes.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 8 (Aula 4 — Sequência do range)</h2>
-    <p>Quais números este código mostra?</p>
-    <pre><code>for numero in range(1, 4):
+        <!-- Q8 -->
+        <section class="desafio" data-tipo="escolha" data-numero="8">
+          <h3>Questão 8 (Aula 4 — Sequência do range)</h3>
+          <p>Quais números este código mostra?</p>
+          <pre><code>for numero in range(1, 4):
     print(numero)</code></pre>
-    <ul>
-      <li>A) <code>1 2 3 4</code></li>
-      <li>B) <code>1 2 3</code></li>
-      <li>C) <code>0 1 2 3</code></li>
-      <li>D) <code>2 3 4</code></li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) <code>range(1, 4)</code> vai até antes do 4.</p>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> 1 2 3 4</button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> 1 2 3</button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> 0 1 2 3</button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> 2 3 4</button>
+          </div>
+          <p class="dica" hidden>O range começa no primeiro número, mas para antes do último. O 4 entra ou fica de fora?</p>
+          <p class="explicacao" hidden>range(1, 4) vai até antes do 4.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 9 (Aula 5 — Chamada de função)</h2>
-    <p>Este código não mostra nada na tela. O que falta?</p>
-    <pre><code>def ola():
-    print("Olá!")</code></pre>
-    <ul>
-      <li>A) Faltou escrever <code>print("Olá!")</code> de novo</li>
-      <li>B) Faltou chamar a função com <code>ola()</code></li>
-      <li>C) Faltou apagar <code>def</code></li>
-      <li>D) Faltou usar aspas em <code>ola</code></li>
-    </ul>
-    <p>Resposta: <strong>B</strong>) Definir não executa; é preciso chamar.</p>
+        <!-- Q9 -->
+        <section class="desafio" data-tipo="escolha" data-numero="9">
+          <h3>Questão 9 (Aula 5 — Chamada de função)</h3>
+          <p>A Py criou um aviso, mas nada apareceu na tela. O que falta?</p>
+          <pre><code>def aviso():
+    print("A toca está perto!")</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> Faltou escrever print("A toca está perto!") de novo</button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">B</span> Faltou chamar a função com <code>aviso()</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">C</span> Faltou apagar <code>def</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> Faltou usar aspas em aviso</button>
+          </div>
+          <p class="dica" hidden>Criar a função com def ensina o comando. Mas o que faz o comando acontecer?</p>
+          <p class="explicacao" hidden>Definir não executa; é preciso chamar a função pelo nome.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Questão 10 (Aula 5 — Revisão geral)</h2>
-    <p>O que aparece na tela?</p>
-    <pre><code>def mostrar_dobro(numero):
+        <!-- Q10 -->
+        <section class="desafio" data-tipo="escolha" data-numero="10">
+          <h3>Questão 10 (Aula 5 — Revisão geral)</h3>
+          <p>A Py usou uma função para calcular o dobro de 4 passos. O que aparece na tela?</p>
+          <pre><code>def mostrar_dobro(numero):
     print(numero * 2)
 
 mostrar_dobro(4)</code></pre>
-    <ul>
-      <li>A) <code>4</code></li>
-      <li>B) <code>6</code></li>
-      <li>C) <code>8</code></li>
-      <li>D) <code>numero * 2</code></li>
-    </ul>
-    <p>Resposta: <strong>C</strong>) 4 × 2 = 8.</p>
+          <div class="opcoes">
+            <button class="opcao" type="button"><span class="opcao-letra">A</span> <code>4</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">B</span> <code>6</code></button>
+            <button class="opcao" type="button" data-correta="true"><span class="opcao-letra">C</span> <code>8</code></button>
+            <button class="opcao" type="button"><span class="opcao-letra">D</span> <code>numero * 2</code></button>
+          </div>
+          <p class="dica" hidden>O número 4 entra na função e é multiplicado por 2. Qual é o resultado dessa conta?</p>
+          <p class="explicacao" hidden>4 × 2 = 8.</p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h2>Encerramento (aprovado — 70% ou mais)</h2>
-    <p>Conseguimos! A Py encontrou a toca e finalmente chegou em casa! Ela agradece por toda a ajuda e por você ter aprendido programação junto com ela.</p>
-    <p>Você concluiu o curso e recebeu o <strong>Certificado de Participação</strong> (carga horária aproximada: 2 horas). Essa aventura terminou, mas sua jornada como programador está apenas começando. Parabéns!</p>
+        <div class="acoes-prova" id="acoes-prova">
+          <button class="botao botao-primario" type="button" id="botao-conferir">Conferir respostas</button>
+          <p class="nota-rodape">Você pode trocar suas respostas antes de conferir.</p>
+        </div>
 
-    <h2>Encerramento (abaixo de 70%)</h2>
-    <p>A Py está quase chegando em casa! Alguns desafios ainda precisam de um pouco mais de atenção, mas não tem problema: errar faz parte do aprendizado.</p>
-    <p>Revise as aulas e tente novamente quando quiser. A Py acredita que vocês conseguem!</p>
+        <!-- ============ RESULTADO ============ -->
+        <section class="resultado-final" id="resultado-final" hidden aria-live="polite">
+          <h2 id="resultado">Resultado</h2>
+          <p class="nota-final">Sua nota: <strong id="nota-valor">0%</strong></p>
+          <p id="nota-texto"></p>
 
-    <p><a href="aula5.html">Anterior: Aula 5</a> | <a href="index.html">Voltar para o início</a></p>
+          <div class="bloco-aprovado" id="resultado-aprovado" hidden>
+            <h3>A Py chegou em casa!</h3>
+            <p>
+              Conseguimos! A Py encontrou a toca e finalmente chegou em casa! Ela agradece por toda a ajuda e
+              por você ter aprendido programação junto com ela.
+            </p>
+            <p>
+              Você concluiu o curso e recebeu o Certificado de Participação. Essa aventura terminou, mas sua
+              jornada como programador está apenas começando. Parabéns!
+            </p>
+
+            <div class="certificado" id="certificado">
+              <p class="certificado-selo">Certificado de Participação</p>
+              <h3 class="certificado-titulo">Py: de Volta ao Lar</h3>
+              <p class="certificado-texto">Certificamos que</p>
+              <p class="certificado-nome" id="cert-apelido">visitante</p>
+              <p class="certificado-texto">
+                concluiu o curso de introdução à lógica de programação com Python, ajudando a Py a voltar para a sua toca.
+              </p>
+              <dl class="certificado-dados">
+                <div><dt>Data</dt><dd id="cert-data"></dd></div>
+                <div><dt>Carga horária</dt><dd id="cert-carga">2 horas</dd></div>
+              </dl>
+              <p class="certificado-nota">Certificado de participação em atividade extensionista, sem valor de certificação profissional.</p>
+            </div>
+
+            <p class="aula-acoes">
+              <button class="botao botao-primario" type="button" data-acao="refazer" id="botao-refazer-aprovado">Refazer desafio</button>
+              <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+            </p>
+          </div>
+
+          <div class="bloco-refazer" id="resultado-refazer" hidden>
+            <h3>Quase lá!</h3>
+            <p>
+              A Py está quase chegando em casa! Alguns desafios ainda precisam de um pouco mais de atenção,
+              mas não tem problema: errar faz parte do aprendizado.
+            </p>
+            <p>Revise as aulas e tente novamente quando quiser. A Py acredita que vocês conseguem!</p>
+            <p class="aula-acoes">
+              <button class="botao botao-primario" type="button" data-acao="refazer" id="botao-refazer">Tentar novamente</button>
+              <a class="botao botao-secundario" href="index.html">Revisar as aulas</a>
+            </p>
+          </div>
+        </section>
+
+        <nav class="aula-nav" aria-label="Navegação">
+          <a class="botao botao-secundario" href="aula5.html">Anterior: Aula 5</a>
+          <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+        </nav>
+      </main>
+    </div>
+
+    <dialog class="dialogo" id="dialogo-faltando" aria-labelledby="titulo-faltando">
+      <div class="dialogo-form">
+        <h2 id="titulo-faltando">Faltam algumas questões</h2>
+        <p class="dialogo-texto" id="texto-faltando"></p>
+        <p class="dialogo-texto dialogo-lista" id="lista-faltando"></p>
+        <div class="dialogo-acoes">
+          <button class="botao botao-primario" type="button" id="fechar-faltando">Voltar às questões</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="menu.js"></script>
+    <script src="prova.js"></script>
   </body>
 </html>
