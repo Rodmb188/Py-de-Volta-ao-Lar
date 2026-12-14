@@ -4,111 +4,279 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aula 4 - Repetição: laços</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <p><a href="aula3.html">Anterior: Aula 3</a> | <a href="index.html">Voltar para o início</a> | <a href="aula5.html">Próxima: Aula 5</a></p>
+  <body class="pagina-aula" data-aula="4">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h1>Aula 4 — Repetição: laços</h1>
+    <!-- ============ CABEÇALHO (igual ao da home) ============ -->
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>Abertura</h2>
-    <p>A Py chegou a uma trilha com pedras para atravessar um riacho. Para passar, ela precisa repetir o mesmo movimento várias vezes.</p>
-    <p>Mas será que precisamos escrever a mesma instrução uma por uma? Vamos aprender a usar repetições!</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li>
+            <a class="menu-link" href="index.html">Início</a>
+          </li>
 
-    <h2>O que são laços de repetição?</h2>
-    <p>Um laço permite executar instruções várias vezes sem repetir o código manualmente. Em Python, usamos <code>for</code>.</p>
-    <pre><code>for i in range(3):
+          <li class="menu-item-aulas">
+            <button
+              class="menu-link menu-botao menu-ativo"
+              id="botao-aulas"
+              type="button"
+              aria-expanded="false"
+              aria-controls="submenu-aulas"
+            >
+              Aulas
+            </button>
+
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html" aria-current="page">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="menu-link" href="prova.html">Desafio final</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="perfil">
+        <p class="perfil-ola">Olá, <span class="perfil-apelido" id="perfil-apelido">visitante</span></p>
+        <span class="avatar avatar-fixo" aria-hidden="true"><span id="avatar-icone">&#128013;</span></span>
+      </div>
+    </header>
+
+    <div class="aula-layout">
+      <!-- ============ ÍNDICE ============ -->
+      <nav class="aula-indice" aria-label="Nesta aula">
+        <p class="indice-titulo">Nesta aula</p>
+        <ol class="indice-secoes">
+          <li><a href="#abertura" aria-current="true">Abertura</a></li>
+          <li><a href="#lacos">O que são laços de repetição?</a></li>
+          <li><a href="#contando">Usando range() para contar</a></li>
+          <li><a href="#motivo">Por que usar repetições?</a></li>
+          <li><a href="#erros">Cuidado com os erros</a></li>
+          <li><a href="#praticar">Hora de praticar</a></li>
+          <li><a href="#fechamento">Fechamento</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ CONTEÚDO ============ -->
+      <main class="aula-conteudo" id="conteudo">
+        <p class="aula-etiqueta">Aula 4 de 5</p>
+        <h1>Repetição: laços</h1>
+
+        <h2 id="abertura">Abertura</h2>
+        <p>
+          A Py chegou a uma trilha com pedras para atravessar um riacho. Para passar, ela precisa repetir
+          o mesmo movimento várias vezes.
+        </p>
+        <p>Mas será que precisamos escrever a mesma instrução uma por uma? Vamos aprender a usar repetições!</p>
+
+        <h2 id="lacos">O que são laços de repetição?</h2>
+        <p>
+          Um laço permite executar instruções várias vezes sem repetir o código manualmente. Em Python,
+          usamos <code>for</code>.
+        </p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>for i in range(3):
     print("Oi!")</code></pre>
-    <p>Resultado:</p>
-    <pre><code>Oi!
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>Oi!
 Oi!
 Oi!</code></pre>
-    <ul>
-      <li><code>for</code>: cria a repetição.</li>
-      <li><code>i</code>: variável usada na repetição.</li>
-      <li><code>range(3)</code>: define quantas repetições acontecem.</li>
-      <li>a linha recuada é o que será repetido.</li>
-    </ul>
-    <p><strong>Observação importante:</strong> <code>range(4)</code> gera 4 repetições (os valores 0, 1, 2, 3). Isso não significa que a contagem começa em 1; significa que o bloco se repete 4 vezes.</p>
 
-    <h2>Usando range() para contar</h2>
-    <pre><code>for numero in range(1, 4):
+        <ul>
+          <li><code>for</code>: cria a repetição.</li>
+          <li><code>i</code>: variável usada na repetição.</li>
+          <li><code>range(3)</code>: define quantas repetições acontecem.</li>
+          <li>A linha recuada é o que será repetido.</li>
+        </ul>
+
+        <div class="nota">
+          <p>
+            <strong>Guarde isto:</strong> <code>range(4)</code> gera 4 repetições (os valores 0, 1, 2, 3).
+            Isso não significa que a contagem começa em 1; significa que o bloco se repete 4 vezes.
+          </p>
+        </div>
+
+        <h2 id="contando">Usando range() para contar</h2>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>for numero in range(1, 4):
     print(numero)</code></pre>
-    <p>Resultado:</p>
-    <pre><code>1
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>1
 2
 3</code></pre>
-    <p>O primeiro número é onde começa. O segundo é onde para, <strong>sem incluir</strong> esse último número. Por isso <code>range(1, 4)</code> mostra 1, 2 e 3.</p>
 
-    <h2>Por que usar repetições?</h2>
-    <p>Sem laço:</p>
-    <pre><code>print("Moeda coletada!")
+        <p>
+          O primeiro número é onde começa. O segundo é onde para, <strong>sem incluir</strong> esse último
+          número. Por isso <code>range(1, 4)</code> mostra 1, 2 e 3.
+        </p>
+
+        <h2 id="motivo">Por que usar repetições?</h2>
+
+        <p class="rotulo-exemplo">Sem laço</p>
+        <pre><code>print("Moeda coletada!")
 print("Moeda coletada!")
 print("Moeda coletada!")
 print("Moeda coletada!")
 print("Moeda coletada!")</code></pre>
-    <p>Com laço:</p>
-    <pre><code>for i in range(5):
+
+        <p class="rotulo-exemplo">Com laço</p>
+        <pre><code>for i in range(5):
     print("Moeda coletada!")</code></pre>
-    <p>Mesmo resultado, com menos código e mais organização.</p>
 
-    <h2>Cuidado com os erros</h2>
-    <pre><code>for i in range(3)
+        <p>Mesmo resultado, com menos código e mais organização.</p>
+
+        <h2 id="erros">Cuidado com os erros</h2>
+        <p>Observe:</p>
+        <pre><code>for i in range(3)
     print("Oi!")</code></pre>
-    <p>Faltou <code>:</code> no final da linha do <code>for</code>. Correto:</p>
-    <pre><code>for i in range(3):
+        <p>Faltou <code>:</code> no final da linha do <code>for</code>. Correto:</p>
+
+        <p class="rotulo-exemplo">Forma correta</p>
+        <pre><code>for i in range(3):
     print("Oi!")</code></pre>
 
-    <h2>Hora de praticar</h2>
-    <p>A Py precisa programar um painel luminoso para repetir instruções e abrir o portão.</p>
+        <h2 id="praticar">Hora de praticar</h2>
+        <p>A Py precisa programar um painel luminoso para repetir instruções e abrir o portão.</p>
+        <p class="desafio-contador" id="desafio-contador" role="status">0 de 3 desafios concluídos</p>
 
-    <h3>Desafio 1 — Contar repetições</h3>
-    <p>A Py precisa repetir um movimento 4 vezes. Quantas vezes a palavra "Python" aparece na tela?</p>
-    <pre><code>for i in range(4):
+        <!-- ---------- Desafio 1: contar repetições ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="1">
+          <h3>Desafio 1 — Contar repetições</h3>
+          <p>
+            A Py precisa repetir um movimento 4 vezes. Quantas vezes a palavra "Python" aparece na tela?
+          </p>
+
+          <pre><code>for i in range(4):
     print("Python")</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) 1 vez</li>
-      <li>B) 3 vezes</li>
-      <li>C) 4 vezes</li>
-      <li>D) 5 vezes</li>
-    </ul>
-    <p>Resposta correta: <strong>C</strong></p>
 
-    <h3>Desafio 2 — Completar o range</h3>
-    <p>A Py encontrou pedras numeradas de 1 a 5. Complete o código para mostrar todos esses números.</p>
-    <pre><code>for numero in range(1, [ ? ]):
+          <div class="opcoes">
+            <button class="opcao" type="button">
+              <span class="opcao-letra">A</span> 1 vez
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">B</span> 3 vezes
+            </button>
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">C</span> 4 vezes
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> 5 vezes
+            </button>
+          </div>
+
+          <p class="dica" hidden>
+            Olhe o número dentro de range(). Ele indica quantas repetições acontecem.
+          </p>
+          <p class="explicacao" hidden>
+            O range(4) faz o bloco se repetir 4 vezes.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- ---------- Desafio 2: completar o range ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="2">
+          <h3>Desafio 2 — Completar o range</h3>
+          <p>A Py encontrou pedras numeradas de 1 a 5. Complete o código para mostrar todos esses números.</p>
+
+          <pre><code>for numero in range(1, [ ? ]):
     print(numero)</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>5</code></li>
-      <li>B) <code>6</code></li>
-      <li>C) <code>4</code></li>
-      <li>D) <code>10</code></li>
-    </ul>
-    <p>Resposta correta: <strong>B</strong></p>
 
-    <h3>Desafio 3 — Montar o laço</h3>
-    <p>A Py conseguiu atravessar e quer comemorar! Monte o programa para mostrar "Boa jogada!" 3 vezes.</p>
-    <p>Peças:</p>
-    <ul>
-      <li><code>    print("Boa jogada!")</code></li>
-      <li><code>for i in range(3):</code></li>
-    </ul>
-    <p>Resposta correta:</p>
-    <pre><code>for i in range(3):
-    print("Boa jogada!")</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button">
+              <span class="opcao-letra">A</span> <code>5</code>
+            </button>
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">B</span> <code>6</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>4</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> <code>10</code>
+            </button>
+          </div>
 
-    <h2>Fechamento</h2>
-    <p>Muito bem! A Py conseguiu atravessar a trilha usando repetições.</p>
-    <p>Hoje aprendemos:</p>
-    <ul>
-      <li>Laços repetem instruções.</li>
-      <li><code>for</code> cria uma repetição.</li>
-      <li><code>range()</code> define quantas repetições ou uma sequência de números.</li>
-      <li>A indentação mostra o que será repetido.</li>
-    </ul>
-    <p>Estamos cada vez mais perto de casa!</p>
+          <p class="dica" hidden>
+            O range() para antes do último número. Para chegar até 5, qual número deve vir depois?
+          </p>
+          <p class="explicacao" hidden>
+            O range(1, 6) vai de 1 até antes do 6: 1, 2, 3, 4, 5.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <p><a href="aula3.html">Anterior: Aula 3</a> | <a href="index.html">Voltar para o início</a> | <a href="aula5.html">Próxima: Aula 5</a></p>
+        <!-- ---------- Desafio 3: montar o laço ---------- -->
+        <section class="desafio" data-tipo="ordem" data-numero="3">
+          <h3>Desafio 3 — Montar o laço</h3>
+          <p>A Py conseguiu atravessar e quer comemorar! Monte o programa para mostrar "Boa jogada!" 3 vezes.</p>
+
+          <p class="desafio-rotulo">Peças</p>
+          <div class="ordem-bandeja" data-papel="bandeja">
+            <button class="peca" type="button" data-ordem="2" data-recuo="1">print("Boa jogada!")</button>
+            <button class="peca" type="button" data-ordem="1">for i in range(3):</button>
+          </div>
+
+          <p class="desafio-rotulo">Seu programa</p>
+          <div class="ordem-resposta" data-papel="resposta" aria-live="polite">
+            <p class="ordem-vazio">As peças escolhidas aparecem aqui. Clique numa peça da lista para colocar, e na peça de novo para devolver.</p>
+          </div>
+
+          <button class="botao botao-primario" type="button" data-papel="conferir" disabled>Conferir ordem</button>
+
+          <p class="dica" hidden>
+            A linha do for vem primeiro. A instrução que repete fica recuada logo abaixo.
+          </p>
+          <p class="explicacao" hidden>
+            O for controla a repetição e a linha recuada é o que será repetido.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <h2 id="fechamento">Fechamento</h2>
+        <p>Muito bem! A Py conseguiu atravessar a trilha usando repetições.</p>
+        <p>Hoje aprendemos:</p>
+        <ul>
+          <li>Laços repetem instruções.</li>
+          <li><code>for</code> cria uma repetição.</li>
+          <li><code>range()</code> define quantas repetições ou uma sequência de números.</li>
+          <li>A indentação mostra o que será repetido.</li>
+        </ul>
+        <p>Estamos cada vez mais perto de casa!</p>
+
+        <!-- aparece quando os 3 desafios da aula forem concluídos -->
+        <div class="aula-concluida" id="aula-concluida" hidden>
+          <h2>Aula 4 concluída!</h2>
+          <p>
+            A Py atravessou a trilha com repetições e está cada vez mais perto de casa. Na última aula ela
+            aprende a guardar comandos em funções.
+          </p>
+          <p class="aula-acoes">
+            <a class="botao botao-primario" href="aula5.html">Ir para a Aula 5</a>
+            <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+          </p>
+        </div>
+
+        <nav class="aula-nav" aria-label="Navegação entre aulas">
+          <a class="botao botao-secundario" href="aula3.html">Anterior: Aula 3</a>
+          <a class="botao botao-primario" href="aula5.html">Próxima: Aula 5</a>
+        </nav>
+      </main>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="aula.js"></script>
   </body>
 </html>
