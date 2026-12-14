@@ -4,119 +4,291 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aula 5 - Funções e revisão</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <p><a href="aula4.html">Anterior: Aula 4</a> | <a href="index.html">Voltar para o início</a> | <a href="prova.html">Próxima: Desafio final</a></p>
+  <body class="pagina-aula" data-aula="5">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h1>Aula 5 — Funções e revisão</h1>
+    <!-- ============ CABEÇALHO (igual ao da home) ============ -->
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>Abertura</h2>
-    <p>A Py finalmente reconheceu o caminho que leva até a região da toca dela! Falta pouco, mas ela quer aprender uma última coisa: criar comandos que possa reutilizar sempre que precisar.</p>
-    <p>Vamos aprender sobre funções e revisar tudo o que descobrimos nessa aventura.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li>
+            <a class="menu-link" href="index.html">Início</a>
+          </li>
 
-    <h2>O que são funções?</h2>
-    <p>Uma função é um bloco de código com nome, que pode ser usado sempre que precisarmos.</p>
-    <pre><code>def saudacao():
+          <li class="menu-item-aulas">
+            <button
+              class="menu-link menu-botao menu-ativo"
+              id="botao-aulas"
+              type="button"
+              aria-expanded="false"
+              aria-controls="submenu-aulas"
+            >
+              Aulas
+            </button>
+
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html" aria-current="page">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="menu-link" href="prova.html">Desafio final</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="perfil">
+        <p class="perfil-ola">Olá, <span class="perfil-apelido" id="perfil-apelido">visitante</span></p>
+        <span class="avatar avatar-fixo" aria-hidden="true"><span id="avatar-icone">&#128013;</span></span>
+      </div>
+    </header>
+
+    <div class="aula-layout">
+      <!-- ============ ÍNDICE ============ -->
+      <nav class="aula-indice" aria-label="Nesta aula">
+        <p class="indice-titulo">Nesta aula</p>
+        <ol class="indice-secoes">
+          <li><a href="#abertura" aria-current="true">Abertura</a></li>
+          <li><a href="#funcoes">O que são funções?</a></li>
+          <li><a href="#parametros">Funções que recebem informações</a></li>
+          <li><a href="#erros">Cuidado com os erros</a></li>
+          <li><a href="#praticar">Hora de praticar</a></li>
+          <li><a href="#revisao">Revisão geral</a></li>
+          <li><a href="#fechamento">Fechamento</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ CONTEÚDO ============ -->
+      <main class="aula-conteudo" id="conteudo">
+        <p class="aula-etiqueta">Aula 5 de 5</p>
+        <h1>Funções e revisão</h1>
+
+        <h2 id="abertura">Abertura</h2>
+        <p>
+          A Py finalmente reconheceu o caminho que leva até a região da toca dela! Falta pouco, mas ela
+          quer aprender uma última coisa: criar comandos que possa reutilizar sempre que precisar.
+        </p>
+        <p>Vamos aprender sobre funções e revisar tudo o que descobrimos nessa aventura.</p>
+
+        <h2 id="funcoes">O que são funções?</h2>
+        <p>Uma função é um bloco de código com nome, que pode ser usado sempre que precisarmos.</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>def saudacao():
     print("Olá!")
     print("Bem-vindo!")
 
 saudacao()</code></pre>
-    <p>Resultado:</p>
-    <pre><code>Olá!
-Bem-vindo!</code></pre>
-    <ul>
-      <li><code>def</code>: cria a função.</li>
-      <li><code>saudacao</code>: nome da função.</li>
-      <li><code>()</code>: fazem parte da definição e da chamada.</li>
-      <li>o código recuado fica dentro da função.</li>
-      <li><code>saudacao()</code>: chama (executa) a função.</li>
-    </ul>
 
-    <h2>Funções que recebem informações</h2>
-    <pre><code>def mostrar_dobro(numero):
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>Olá!
+Bem-vindo!</code></pre>
+
+        <ul>
+          <li><code>def</code>: cria a função.</li>
+          <li><code>saudacao</code>: nome da função.</li>
+          <li><code>()</code>: fazem parte da definição e da chamada.</li>
+          <li>O código recuado fica dentro da função.</li>
+          <li><code>saudacao()</code>: chama (executa) a função.</li>
+        </ul>
+
+        <div class="nota">
+          <p>
+            <strong>Guarde isto:</strong> criar a função com <code>def</code> é ensinar um comando novo. Para
+            ele acontecer de verdade, você precisa chamar a função pelo nome.
+          </p>
+        </div>
+
+        <h2 id="parametros">Funções que recebem informações</h2>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>def mostrar_dobro(numero):
     print(numero * 2)
 
 mostrar_dobro(5)</code></pre>
-    <p>Resultado:</p>
-    <pre><code>10</code></pre>
-    <p>Aqui, <code>numero</code> é o <strong>nome do valor que a função recebe</strong>. Quando chamamos <code>mostrar_dobro(5)</code>, o valor <code>5</code> é enviado para a função. O símbolo <code>*</code> representa multiplicação em Python.</p>
-    <p>Podemos reutilizar a mesma função:</p>
-    <pre><code>mostrar_dobro(3)
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>10</code></pre>
+
+        <p>
+          Aqui, <code>numero</code> é o <strong>nome do valor que a função recebe</strong>. Quando chamamos
+          <code>mostrar_dobro(5)</code>, o valor <code>5</code> é enviado para a função. O símbolo
+          <code>*</code> representa multiplicação em Python.
+        </p>
+
+        <p>Podemos reutilizar a mesma função:</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>mostrar_dobro(3)
 mostrar_dobro(8)
 mostrar_dobro(10)</code></pre>
-    <p>Resultado:</p>
-    <pre><code>6
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>6
 16
 20</code></pre>
 
-    <h2>Cuidado com os erros</h2>
-    <p>Criar uma função não é o mesmo que executá-la.</p>
-    <pre><code>def saudacao():
+        <h2 id="erros">Cuidado com os erros</h2>
+        <p>Criar uma função não é o mesmo que executá-la.</p>
+        <pre><code>def saudacao():
     print("Olá!")</code></pre>
-    <p>Isso não mostra nada na tela. Para executar, é preciso chamar:</p>
-    <pre><code>saudacao()</code></pre>
+        <p>Isso não mostra nada na tela. Para executar, é preciso chamar:</p>
 
-    <h2>Hora de praticar</h2>
-    <p>A Py está quase em casa e precisa da sua ajuda no último trecho.</p>
+        <p class="rotulo-exemplo">Forma correta</p>
+        <pre><code>saudacao()</code></pre>
 
-    <h3>Desafio 1 — Montar e chamar a função</h3>
-    <p>A Py quer criar um comando de incentivo para usar quando precisar. Organize as instruções para criar a função e depois executá-la.</p>
-    <p>Peças:</p>
-    <ul>
-      <li><code>mensagem()</code></li>
-      <li><code>    print("Você consegue!")</code></li>
-      <li><code>def mensagem():</code></li>
-    </ul>
-    <p>Resposta correta:</p>
-    <pre><code>def mensagem():
-    print("Você consegue!")
+        <h2 id="praticar">Hora de praticar</h2>
+        <p>A Py está quase em casa e precisa da sua ajuda no último trecho.</p>
+        <p class="desafio-contador" id="desafio-contador" role="status">0 de 3 desafios concluídos</p>
 
-mensagem()</code></pre>
+        <!-- ---------- Desafio 1: montar e chamar a função ---------- -->
+        <section class="desafio" data-tipo="ordem" data-numero="1">
+          <h3>Desafio 1 — Montar e chamar a função</h3>
+          <p>
+            A Py quer criar um comando de incentivo para usar quando precisar. Organize as instruções para
+            criar a função e depois executá-la.
+          </p>
 
-    <h3>Desafio 2 — Completar a chamada</h3>
-    <p>A Py precisa descobrir o dobro de 4. Complete a chamada para a função mostrar 8.</p>
-    <pre><code>def mostrar_dobro(numero):
+          <p class="desafio-rotulo">Peças</p>
+          <div class="ordem-bandeja" data-papel="bandeja">
+            <button class="peca" type="button" data-ordem="3">mensagem()</button>
+            <button class="peca" type="button" data-ordem="2" data-recuo="1">print("Você consegue!")</button>
+            <button class="peca" type="button" data-ordem="1">def mensagem():</button>
+          </div>
+
+          <p class="desafio-rotulo">Seu programa</p>
+          <div class="ordem-resposta" data-papel="resposta" aria-live="polite">
+            <p class="ordem-vazio">As peças escolhidas aparecem aqui. Clique numa peça da lista para colocar, e na peça de novo para devolver.</p>
+          </div>
+
+          <button class="botao botao-primario" type="button" data-papel="conferir" disabled>Conferir ordem</button>
+
+          <p class="dica" hidden>
+            Crie a função primeiro, coloque a instrução recuada dentro dela e só no final chame mensagem().
+          </p>
+          <p class="explicacao" hidden>
+            Você criou a função com def e depois chamou pelo nome.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- ---------- Desafio 2: completar a chamada ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="2">
+          <h3>Desafio 2 — Completar a chamada</h3>
+          <p>A Py precisa descobrir o dobro de 4. Complete a chamada para a função mostrar 8.</p>
+
+          <pre><code>def mostrar_dobro(numero):
     print(numero * 2)
 
 mostrar_dobro([ ? ])</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>4</code></li>
-      <li>B) <code>8</code></li>
-      <li>C) <code>2</code></li>
-      <li>D) <code>"4"</code></li>
-    </ul>
-    <p>Resposta correta: <strong>A</strong></p>
 
-    <h3>Desafio 3 — Revisão</h3>
-    <p>A Py quer conferir se aprendeu a usar variáveis e decisões. O que aparece na tela?</p>
-    <pre><code>pontos = 3
+          <div class="opcoes">
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">A</span> <code>4</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">B</span> <code>8</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>2</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> <code>"4"</code>
+            </button>
+          </div>
+
+          <p class="dica" hidden>
+            A função multiplica o número por 2. Qual número, multiplicado por 2, dá 8?
+          </p>
+          <p class="explicacao" hidden>
+            O valor 4 foi enviado para a função e o dobro de 4 é 8.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <!-- ---------- Desafio 3: revisão ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="3">
+          <h3>Desafio 3 — Revisão</h3>
+          <p>A Py quer conferir se aprendeu a usar variáveis e decisões. O que aparece na tela?</p>
+
+          <pre><code>pontos = 3
 if pontos &gt; 2:
     print("Passou!")
 else:
     print("Tente de novo")</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>Tente de novo</code></li>
-      <li>B) <code>Passou!</code></li>
-      <li>C) <code>3</code></li>
-      <li>D) Nada aparece</li>
-    </ul>
-    <p>Resposta correta: <strong>B</strong></p>
 
-    <h2>Revisão geral</h2>
-    <ul>
-      <li><strong>Sequência:</strong> o programa executa instruções em ordem; <code>print()</code> mostra mensagens.</li>
-      <li><strong>Variáveis:</strong> guardam informações que podem ser usadas e atualizadas.</li>
-      <li><strong>Decisões:</strong> <code>if</code> e <code>else</code> escolhem caminhos conforme uma condição.</li>
-      <li><strong>Repetições:</strong> <code>for</code> e <code>range()</code> repetem instruções.</li>
-      <li><strong>Funções:</strong> <code>def</code> cria blocos reutilizáveis; é preciso chamar a função para executar.</li>
-    </ul>
+          <div class="opcoes">
+            <button class="opcao" type="button">
+              <span class="opcao-letra">A</span> <code>Tente de novo</code>
+            </button>
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">B</span> <code>Passou!</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>3</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> Nada aparece
+            </button>
+          </div>
 
-    <h2>Fechamento</h2>
-    <p>Conseguimos chegar até aqui! A Py aprendeu sobre sequência, variáveis, decisões, repetições e funções. E olha só: ela já consegue ver a toca!</p>
-    <p>Mas ainda existe um último trecho do caminho. Vamos revisar o que aprendemos para ajudar a Py a concluir a jornada?</p>
+          <p class="dica" hidden>
+            Compare os valores: 3 é maior que 2? Se for, qual bloco o Python executa?
+          </p>
+          <p class="explicacao" hidden>
+            Como 3 é maior que 2, a condição é verdadeira e o programa executa o bloco do if.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <p><a href="aula4.html">Anterior: Aula 4</a> | <a href="index.html">Voltar para o início</a> | <a href="prova.html">Próxima: Desafio final</a></p>
+        <h2 id="revisao">Revisão geral</h2>
+        <ul>
+          <li><strong>Sequência:</strong> o programa executa instruções em ordem; <code>print()</code> mostra mensagens.</li>
+          <li><strong>Variáveis:</strong> guardam informações que podem ser usadas e atualizadas.</li>
+          <li><strong>Decisões:</strong> <code>if</code> e <code>else</code> escolhem caminhos conforme uma condição.</li>
+          <li><strong>Repetições:</strong> <code>for</code> e <code>range()</code> repetem instruções.</li>
+          <li><strong>Funções:</strong> <code>def</code> cria blocos reutilizáveis; é preciso chamar a função para executar.</li>
+        </ul>
+
+        <h2 id="fechamento">Fechamento</h2>
+        <p>
+          Conseguimos chegar até aqui! A Py aprendeu sobre sequência, variáveis, decisões, repetições e
+          funções. E olha só: ela já consegue ver a toca!
+        </p>
+        <p>
+          Mas ainda existe um último trecho do caminho. Vamos revisar o que aprendemos para ajudar a Py a
+          concluir a jornada?
+        </p>
+
+        <!-- aparece quando os 3 desafios da aula forem concluídos -->
+        <div class="aula-concluida" id="aula-concluida" hidden>
+          <h2>Aula 5 concluída!</h2>
+          <p>
+            A Py aprendeu a criar funções e agora tem tudo o que precisa para voltar para a toca. Falta só o
+            Desafio final.
+          </p>
+          <p class="aula-acoes">
+            <a class="botao botao-primario" href="prova.html">Ir para o Desafio final</a>
+            <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+          </p>
+        </div>
+
+        <nav class="aula-nav" aria-label="Navegação entre aulas">
+          <a class="botao botao-secundario" href="aula4.html">Anterior: Aula 4</a>
+          <a class="botao botao-primario" href="prova.html">Próxima: Desafio final</a>
+        </nav>
+      </main>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="aula.js"></script>
   </body>
 </html>
