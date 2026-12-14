@@ -232,6 +232,12 @@
       return qsa(".peca", resposta);
     }
 
+    /* O texto é a identidade da peça. A Aula 2 tem duas peças iguais
+       (print(macas)), e trocar uma pela outra não muda o programa. */
+    function textoDaPeca(peca) {
+      return peca.textContent.trim().replace(/\s+/g, " ");
+    }
+
     function atualizarBotao() {
       conferir.disabled = pecasNaResposta().length < totalPecas;
     }
@@ -256,9 +262,15 @@
       if (desafio.dataset.resolvido === "true") return;
 
       const pecas = pecasNaResposta();
+      /* Compara pelo texto, e não pela posição de cada peça: assim duas
+         peças iguais podem ser trocadas sem invalidar a resposta. */
+      const esperado = qsa(".peca", desafio)
+        .slice()
+        .sort((a, b) => Number(a.dataset.ordem) - Number(b.dataset.ordem))
+        .map(textoDaPeca);
       const certa =
         pecas.length === totalPecas &&
-        pecas.every((peca, indice) => Number(peca.dataset.ordem) === indice + 1);
+        pecas.every((peca, indice) => textoDaPeca(peca) === esperado[indice]);
 
       const numero = (tentativas.get(desafio) || 0) + 1;
       tentativas.set(desafio, numero);

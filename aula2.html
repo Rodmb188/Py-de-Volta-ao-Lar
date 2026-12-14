@@ -4,108 +4,288 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aula 2 - Variáveis: guardando informações</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <p><a href="aula1.html">Anterior: Aula 1</a> | <a href="index.html">Voltar para o início</a> | <a href="aula3.html">Próxima: Aula 3</a></p>
+  <body class="pagina-aula" data-aula="2">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <h1>Aula 2 — Variáveis: guardando informações</h1>
+    <!-- ============ CABEÇALHO (igual ao da home) ============ -->
+    <header class="topo">
+      <a class="marca" href="index.html">Py: de Volta ao Lar</a>
 
-    <h2>Abertura</h2>
-    <p>A Py continuou a exploração e encontrou algumas coisas pelo caminho. Mas percebeu que precisa guardar informações importantes para não se esquecer delas!</p>
-    <p>Como o computador consegue guardar informações? Vamos descobrir com as variáveis.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li>
+            <a class="menu-link" href="index.html">Início</a>
+          </li>
 
-    <h2>O que são variáveis?</h2>
-    <p>Uma variável é um espaço usado pelo programa para guardar uma informação. Pense em uma caixa com etiqueta.</p>
-    <pre><code>nome = "Lia"</code></pre>
-    <p>Criamos uma variável chamada <code>nome</code> e guardamos o texto <code>"Lia"</code>. O sinal <code>=</code> significa "guarde este valor nesta variável".</p>
-    <pre><code>idade = 11</code></pre>
-    <p>Textos precisam de aspas. Números podem ser escritos sem aspas.</p>
+          <li class="menu-item-aulas">
+            <button
+              class="menu-link menu-botao menu-ativo"
+              id="botao-aulas"
+              type="button"
+              aria-expanded="false"
+              aria-controls="submenu-aulas"
+            >
+              Aulas
+            </button>
 
-    <h2>Utilizando variáveis</h2>
-    <pre><code>nome = "Lia"
+            <ul class="submenu" id="submenu-aulas">
+              <li><a href="aula1.html">Aula 1 - Sequência e primeiro programa</a></li>
+              <li><a href="aula2.html" aria-current="page">Aula 2 - Variáveis: guardando informações</a></li>
+              <li><a href="aula3.html">Aula 3 - Decisão: se / senão e indentação</a></li>
+              <li><a href="aula4.html">Aula 4 - Repetição: laços</a></li>
+              <li><a href="aula5.html">Aula 5 - Funções e revisão</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="menu-link" href="prova.html">Desafio final</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="perfil">
+        <p class="perfil-ola">Olá, <span class="perfil-apelido" id="perfil-apelido">visitante</span></p>
+        <span class="avatar avatar-fixo" aria-hidden="true"><span id="avatar-icone">&#128013;</span></span>
+      </div>
+    </header>
+
+    <div class="aula-layout">
+      <!-- ============ ÍNDICE ============ -->
+      <nav class="aula-indice" aria-label="Nesta aula">
+        <p class="indice-titulo">Nesta aula</p>
+        <ol class="indice-secoes">
+          <li><a href="#abertura" aria-current="true">Abertura</a></li>
+          <li><a href="#variaveis">O que são variáveis?</a></li>
+          <li><a href="#usando">Utilizando variáveis</a></li>
+          <li><a href="#mudanca">As variáveis podem mudar</a></li>
+          <li><a href="#erros">Cuidado com os erros</a></li>
+          <li><a href="#praticar">Hora de praticar</a></li>
+          <li><a href="#fechamento">Fechamento</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ CONTEÚDO ============ -->
+      <main class="aula-conteudo" id="conteudo">
+        <p class="aula-etiqueta">Aula 2 de 5</p>
+        <h1>Variáveis: guardando informações</h1>
+
+        <h2 id="abertura">Abertura</h2>
+        <p>
+          A Py continuou a exploração e encontrou algumas coisas pelo caminho. Mas percebeu que precisa
+          guardar informações importantes para não se esquecer delas!
+        </p>
+        <p>Como o computador consegue guardar informações? Vamos descobrir com as variáveis.</p>
+
+        <h2 id="variaveis">O que são variáveis?</h2>
+        <p>
+          Uma variável é um espaço usado pelo programa para guardar uma informação. Pense em uma caixa
+          com etiqueta.
+        </p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>nome = "Lia"</code></pre>
+
+        <p>
+          Criamos uma variável chamada <code>nome</code> e guardamos o texto <code>"Lia"</code>. O sinal
+          <code>=</code> significa "guarde este valor nesta variável".
+        </p>
+
+        <p class="rotulo-exemplo">Outro exemplo</p>
+        <pre><code>idade = 11</code></pre>
+
+        <p>Textos precisam de aspas. Números podem ser escritos sem aspas.</p>
+
+        <div class="nota">
+          <p>
+            <strong>Guarde isto:</strong> a variável é a caixa, o nome é a etiqueta e o valor é o que está
+            dentro. O sinal <code>=</code> guarda o valor na caixa.
+          </p>
+        </div>
+
+        <h2 id="usando">Utilizando variáveis</h2>
+        <p>Depois de guardar um valor, podemos usá-lo em qualquer parte do programa pelo nome da variável.</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>nome = "Lia"
 idade = 11
 
 print(nome)
 print(idade)</code></pre>
-    <p>Resultado:</p>
-    <pre><code>Lia
-11</code></pre>
-    <p>Quando usamos o nome da variável no <code>print()</code>, o Python mostra o valor guardado nela.</p>
 
-    <h2>As variáveis podem mudar</h2>
-    <pre><code>pontos = 0
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>Lia
+11</code></pre>
+
+        <p>
+          Quando usamos o nome da variável no <code>print()</code>, o Python mostra o valor guardado nela.
+        </p>
+
+        <h2 id="mudanca">As variáveis podem mudar</h2>
+        <p>Uma variável pode receber um novo valor durante o programa.</p>
+
+        <p class="rotulo-exemplo">Exemplo</p>
+        <pre><code>pontos = 0
 print(pontos)
 
 pontos = 5
 print(pontos)</code></pre>
-    <p>Resultado:</p>
-    <pre><code>0
+
+        <p class="rotulo-exemplo">Resultado</p>
+        <pre><code>0
 5</code></pre>
-    <p>A variável guarda o valor que recebeu por último.</p>
 
-    <h2>Cuidado com os erros</h2>
-    <pre><code>nome = Lia
+        <p>A variável guarda o valor que recebeu por último.</p>
+
+        <h2 id="erros">Cuidado com os erros</h2>
+        <p>Observe:</p>
+        <pre><code>nome = Lia
 print(nome)</code></pre>
-    <p>Sem aspas, o Python acha que <code>Lia</code> é outra variável. O correto é:</p>
-    <pre><code>nome = "Lia"
+        <p>Sem aspas, o Python acha que <code>Lia</code> é outra variável. O correto é:</p>
+
+        <p class="rotulo-exemplo">Forma correta</p>
+        <pre><code>nome = "Lia"
+print(nome)</code></pre>
+        <p>Errar faz parte de aprender a programar!</p>
+
+        <h2 id="praticar">Hora de praticar</h2>
+        <p>A Py precisa guardar informações para não se perder de novo. Vamos ajudar!</p>
+        <p class="desafio-contador" id="desafio-contador" role="status">0 de 3 desafios concluídos</p>
+
+        <!-- ---------- Desafio 1: completar o código ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="1">
+          <h3>Desafio 1 — Completar o código</h3>
+          <p>A Py conheceu uma nova amiga chamada Lia e quer guardar o nome dela. Complete o código.</p>
+
+          <pre><code>nome = [ ? ]
 print(nome)</code></pre>
 
-    <h2>Hora de praticar</h2>
-    <p>A Py precisa guardar informações para não se perder de novo. Vamos ajudar!</p>
+          <div class="opcoes">
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">A</span> <code>"Lia"</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">B</span> <code>Lia</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>"nome"</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> <code># Lia</code>
+            </button>
+          </div>
 
-    <h3>Desafio 1 — Completar o código</h3>
-    <p>A Py conheceu uma nova amiga chamada Lia e quer guardar o nome dela. Complete o código.</p>
-    <pre><code>nome = [ ? ]
-print(nome)</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>"Lia"</code></li>
-      <li>B) <code>Lia</code></li>
-      <li>C) <code>"nome"</code></li>
-      <li>D) <code># Lia</code></li>
-    </ul>
-    <p>Resposta correta: <strong>A</strong></p>
+          <p class="dica" hidden>
+            O valor guardado é um texto. Como textos são escritos em Python?
+          </p>
+          <p class="explicacao" hidden>
+            Como Lia é um texto, ele precisa ficar entre aspas. Assim o Python entende que é uma string.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <h3>Desafio 2 — Prever o valor</h3>
-    <p>Durante a viagem, a Py começou com 0 pontos e depois conseguiu 5. O que aparece na tela?</p>
-    <pre><code>pontos = 0
+        <!-- ---------- Desafio 2: prever o valor ---------- -->
+        <section class="desafio" data-tipo="escolha" data-numero="2">
+          <h3>Desafio 2 — Prever o valor</h3>
+          <p>Durante a viagem, a Py começou com 0 pontos e depois conseguiu 5. O que aparece na tela?</p>
+
+          <pre><code>pontos = 0
 pontos = 5
 print(pontos)</code></pre>
-    <p>Opções:</p>
-    <ul>
-      <li>A) <code>0</code></li>
-      <li>B) <code>5</code></li>
-      <li>C) <code>0</code> e depois <code>5</code></li>
-      <li>D) Dá erro</li>
-    </ul>
-    <p>Resposta correta: <strong>B</strong></p>
 
-    <h3>Desafio 3 — Montar o programa</h3>
-    <p>A Py está registrando suas maçãs na viagem. Organize as instruções para começar com 0, mostrar esse valor, mudar para 10 e mostrar de novo.</p>
-    <p>Peças:</p>
-    <ul>
-      <li><code>print(macas)</code></li>
-      <li><code>macas = 10</code></li>
-      <li><code>macas = 0</code></li>
-      <li><code>print(macas)</code></li>
-    </ul>
-    <p>Resposta correta:</p>
-    <pre><code>macas = 0
-print(macas)
-macas = 10
-print(macas)</code></pre>
+          <div class="opcoes">
+            <button class="opcao" type="button">
+              <span class="opcao-letra">A</span> <code>0</code>
+            </button>
+            <button class="opcao" type="button" data-correta="true">
+              <span class="opcao-letra">B</span> <code>5</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">C</span> <code>0</code> e depois <code>5</code>
+            </button>
+            <button class="opcao" type="button">
+              <span class="opcao-letra">D</span> Dá erro
+            </button>
+          </div>
 
-    <h2>Fechamento</h2>
-    <p>Muito bem! Agora a Py aprendeu a guardar informações e atualizar valores quando precisar. Isso vai ajudar muito na viagem.</p>
-    <p>Hoje aprendemos:</p>
-    <ul>
-      <li>Variáveis guardam informações.</li>
-      <li>O sinal <code>=</code> atribui um valor.</li>
-      <li>Textos usam aspas; números, não.</li>
-      <li>Uma variável pode receber novos valores e fica com o último.</li>
-    </ul>
-    <p>Com mais esse conhecimento, a Py está pronta para continuar procurando o caminho de casa.</p>
+          <p class="dica" hidden>
+            A variável guarda o valor mais recente. Qual foi o último valor colocado em pontos?
+          </p>
+          <p class="explicacao" hidden>
+            A variável guarda o valor mais recente: o 0 foi substituído por 5 antes do print(), então
+            aparece 5.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
 
-    <p><a href="aula1.html">Anterior: Aula 1</a> | <a href="index.html">Voltar para o início</a> | <a href="aula3.html">Próxima: Aula 3</a></p>
+        <!-- ---------- Desafio 3: montar o programa ---------- -->
+        <section class="desafio" data-tipo="ordem" data-numero="3">
+          <h3>Desafio 3 — Montar o programa</h3>
+          <p>
+            A Py está registrando suas maçãs na viagem. Organize as instruções para começar com 0, mostrar
+            esse valor, mudar para 10 e mostrar de novo.
+          </p>
+
+          <p class="desafio-rotulo">Peças</p>
+          <div class="ordem-bandeja" data-papel="bandeja">
+            <button class="peca" type="button" data-ordem="2">print(macas)</button>
+            <button class="peca" type="button" data-ordem="3">macas = 10</button>
+            <button class="peca" type="button" data-ordem="1">macas = 0</button>
+            <button class="peca" type="button" data-ordem="4">print(macas)</button>
+          </div>
+
+          <p class="desafio-rotulo">Seu programa</p>
+          <div class="ordem-resposta" data-papel="resposta" aria-live="polite">
+            <p class="ordem-vazio">As peças escolhidas aparecem aqui. Clique numa peça da lista para colocar, e na peça de novo para devolver.</p>
+          </div>
+
+          <button class="botao botao-primario" type="button" data-papel="conferir" disabled>Conferir ordem</button>
+
+          <p class="dica" hidden>
+            Primeiro crie a variável com 0, mostre, depois mude para 10 e mostre de novo.
+          </p>
+          <p class="explicacao" hidden>
+            O programa mostrou 0 primeiro e depois 10, porque a variável mudou de valor.
+          </p>
+          <p class="retorno" role="status" hidden></p>
+        </section>
+
+        <h2 id="fechamento">Fechamento</h2>
+        <p>
+          Muito bem! Agora a Py aprendeu a guardar informações e atualizar valores quando precisar. Isso vai
+          ajudar muito na viagem.
+        </p>
+        <p>Hoje aprendemos:</p>
+        <ul>
+          <li>Variáveis guardam informações.</li>
+          <li>O sinal <code>=</code> atribui um valor.</li>
+          <li>Textos usam aspas; números, não.</li>
+          <li>Uma variável pode receber novos valores e fica com o último.</li>
+        </ul>
+        <p>Com mais esse conhecimento, a Py está pronta para continuar procurando o caminho de casa.</p>
+
+        <!-- aparece quando os 3 desafios da aula forem concluídos -->
+        <div class="aula-concluida" id="aula-concluida" hidden>
+          <h2>Aula 2 concluída!</h2>
+          <p>
+            A Py guardou as informações da viagem e avançou mais um trecho do caminho. Na próxima aula ela
+            aprende a tomar decisões com se e senão.
+          </p>
+          <p class="aula-acoes">
+            <a class="botao botao-primario" href="aula3.html">Ir para a Aula 3</a>
+            <a class="botao botao-secundario" href="index.html">Voltar ao mapa</a>
+          </p>
+        </div>
+
+        <nav class="aula-nav" aria-label="Navegação entre aulas">
+          <a class="botao botao-secundario" href="aula1.html">Anterior: Aula 1</a>
+          <a class="botao botao-primario" href="aula3.html">Próxima: Aula 3</a>
+        </nav>
+      </main>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="aula.js"></script>
   </body>
 </html>
