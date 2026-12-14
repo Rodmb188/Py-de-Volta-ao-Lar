@@ -936,6 +936,38 @@ pre code {
   margin: 0.25rem 0;
 }
 
+/* ---------- tabelas de conteúdo ---------- */
+.aula-conteudo table {
+  width: 100%;
+  margin: 0.9rem 0;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-collapse: collapse;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.aula-conteudo th,
+.aula-conteudo td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.aula-conteudo th {
+  background: var(--realce);
+  color: var(--verde-escuro);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aula-conteudo tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 /* ---------- desafios ---------- */
 .desafio-contador {
   display: inline-block;
@@ -1035,6 +1067,25 @@ pre code {
   color: var(--branco);
 }
 
+/* alternativas que mostram um bloco de código inteiro */
+.opcoes-codigo .opcao {
+  align-items: flex-start;
+}
+
+.opcoes-codigo .opcao-letra {
+  margin-top: 0.1rem;
+}
+
+.opcoes-codigo .codigo-bloco {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
 /* montar a ordem */
 .ordem-bandeja,
 .ordem-resposta {
@@ -1071,6 +1122,11 @@ pre code {
 
 .ordem-resposta .peca {
   background: #eef3f1;
+}
+
+/* peça que pertence ao bloco do if: o recuo aparece na bandeja e na resposta */
+.peca[data-recuo="1"] {
+  padding-left: 2.4rem;
 }
 
 .ordem-vazio {
@@ -1175,5 +1231,17 @@ pre code {
   .indice-secoes a[aria-current] {
     border-color: var(--destaque);
     background: var(--realce);
+  }
+}
+
+/* ---------- telas estreitas: tabela e alternativas de código ---------- */
+@media (max-width: 560px) {
+  .aula-conteudo th,
+  .aula-conteudo td {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .opcoes-codigo .codigo-bloco {
+    font-size: 0.78rem;
   }
 }
