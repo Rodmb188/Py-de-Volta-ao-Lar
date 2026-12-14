@@ -11,7 +11,7 @@
 /* ---------- 0. Ajustes rápidos ---------- */
 
 /* As atividades das aulas ainda não existem, então NINGUÉM consegue
-   concluir as 5 aulas. Com esta constante em true, o Desafio final
+   concluir as 5 aulas. Com esta constante em true, o Desafio
    fica liberado para você testar o site.
    Quando as atividades estiverem prontas, troque para false. */
 const DESAFIO_SEMPRE_LIBERADO = true;

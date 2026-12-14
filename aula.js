@@ -95,7 +95,7 @@
     registro.push({
       apelido: (perfil && perfil.apelido) || "visitante",
       data: new Date().toISOString(),
-      dataLocal: new Date().toLocaleString("pt-BR"),
+      dataLocal: new Date().toLocaleDateString("pt-BR"),
       atividade: "Aula " + aula,
       desafios: desafios.map((d) => ({
         numero: Number(d.dataset.numero || 0),

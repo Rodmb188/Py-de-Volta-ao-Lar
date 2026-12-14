@@ -1,5 +1,5 @@
 /* =========================================================
-   Motor do Desafio final.
+   Motor do Desafio.
    - 1 escolha por questão, mas pode trocar antes de conferir.
    - Botão "Conferir respostas" no final.
    - Se faltar questão, abre aviso (popup) indicando quais.
@@ -220,14 +220,14 @@
     const aprovado = acertos >= 7;
     const agora = new Date();
     const iso = agora.toISOString();
-    const dataLocal = agora.toLocaleString("pt-BR");
+    const dataLocal = agora.toLocaleDateString("pt-BR");
     const apelido = (perfil && perfil.apelido) || "visitante";
 
     const dados = {
       apelido: apelido,
       data: iso,
       dataLocal: dataLocal,
-      atividade: "Desafio final",
+      atividade: "Desafio",
       tentativa: 1,
       desafios: desafios.map((d) => ({
         numero: Number(d.dataset.numero || 0),
@@ -244,7 +244,7 @@
 
     const salvoRegistro = lerDado("py:registro", []);
     const registro = Array.isArray(salvoRegistro) ? salvoRegistro : [];
-    dados.tentativa = registro.filter((r) => r.atividade === "Desafio final").length + 1;
+    dados.tentativa = registro.filter((r) => (r.atividade === "Desafio final" || r.atividade === "Desafio")).length + 1;
     registro.push(dados);
     salvarDado("py:registro", registro);
 
@@ -299,7 +299,7 @@
 
     const salvoRegistro = lerDado("py:registro", []);
     const registro = Array.isArray(salvoRegistro) ? salvoRegistro : [];
-    const ultimos = registro.filter((r) => r.atividade === "Desafio final" && typeof r.nota === "number");
+    const ultimos = registro.filter((r) => (r.atividade === "Desafio final" || r.atividade === "Desafio") && typeof r.nota === "number");
     const ultimo = ultimos[ultimos.length - 1];
     if (!ultimo || !Array.isArray(ultimo.desafios)) return false;
 
