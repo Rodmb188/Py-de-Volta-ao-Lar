@@ -1573,3 +1573,30 @@ pre code {
   border-color: #c94b4b;
   color: #fff;
 }
+
+/* Bloqueio de navegação (aulas/desafio) */
+.menu-link.bloqueado,
+.submenu a.bloqueado {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aviso-acesso {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: #263a35;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  z-index: 1200;
+  max-width: min(92vw, 560px);
+  text-align: center;
+}
+
+.aviso-acesso[hidden] {
+  display: none !important;
+}

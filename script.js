@@ -10,11 +10,10 @@
 
 /* ---------- 0. Ajustes rápidos ---------- */
 
-/* As atividades das aulas ainda não existem, então NINGUÉM consegue
-   concluir as 5 aulas. Com esta constante em true, o Desafio
-   fica liberado para você testar o site.
-   Quando as atividades estiverem prontas, troque para false. */
-const DESAFIO_SEMPRE_LIBERADO = true;
+/* Deixe em false no uso normal. O apelido secreto "py-admin"
+   libera tudo para testes (desafio e aulas fora da ordem). */
+const DESAFIO_SEMPRE_LIBERADO = false;
+const APELIDO_ADMIN = "py-admin";
 
 const CHAVE_PERFIL = "py:perfil";
 const CHAVE_PROGRESSO = "py:progresso";
@@ -42,6 +41,31 @@ function salvar(chave, valor) {
   } catch {
     /* sem armazenamento: o site continua funcionando, só não lembra */
   }
+}
+
+function apelidoAtual() {
+  const p = ler(CHAVE_PERFIL, null);
+  return p && typeof p.apelido === "string" ? p.apelido : "";
+}
+
+function ehAdmin() {
+  return apelidoAtual().trim().toLowerCase() === APELIDO_ADMIN;
+}
+
+function aulasConcluidas() {
+  const salvas = ler(CHAVE_PROGRESSO, []);
+  return Array.isArray(salvas) ? salvas.filter((n) => AULAS.includes(n)) : [];
+}
+
+function aulaLiberada(numero) {
+  if (ehAdmin()) return true;
+  if (numero <= 1) return true;
+  return aulasConcluidas().includes(numero - 1);
+}
+
+function desafioLiberado() {
+  if (DESAFIO_SEMPRE_LIBERADO || ehAdmin()) return true;
+  return AULAS.every((n) => aulasConcluidas().includes(n));
 }
 
 /* ---------- 2. Perfil (apelido + avatar) ---------- */
@@ -86,6 +110,8 @@ $("#form-perfil").addEventListener("submit", (evento) => {
   perfil = { apelido: apelido || "visitante", avatar: avatarEscolhido };
   salvar(CHAVE_PERFIL, perfil);
   pintarPerfil();
+  pintarProgresso();
+  document.dispatchEvent(new Event("py:perfil-atualizado"));
   dialogo.close();
 });
 
@@ -97,6 +123,8 @@ $("#botao-depois").addEventListener("click", () => {
     salvar(CHAVE_PERFIL, perfil);
   }
   pintarPerfil();
+  pintarProgresso();
+  document.dispatchEvent(new Event("py:perfil-atualizado"));
   dialogo.close();
 });
 
@@ -201,7 +229,7 @@ const statusAula = {
   concluido: "Concluída",
   atual: "Comece por aqui",
   disponivel: "Abrir aula",
-  bloqueado: "Indisponível",
+  bloqueado: "Conclua a aula anterior",
 };
 
 const statusDesafio = {
@@ -223,8 +251,7 @@ const textosPy = [
 ];
 
 function pintarProgresso() {
-  const salvas = ler(CHAVE_PROGRESSO, []);
-  const concluidas = Array.isArray(salvas) ? salvas.filter((n) => AULAS.includes(n)) : [];
+  const concluidas = aulasConcluidas();
   const proxima = AULAS.find((n) => !concluidas.includes(n)) || 0;
   const todasConcluidas = concluidas.length === AULAS.length;
 
@@ -233,7 +260,7 @@ function pintarProgresso() {
     let estado;
 
     if (item.dataset.tipo === "desafio") {
-      const liberado = DESAFIO_SEMPRE_LIBERADO || todasConcluidas;
+      const liberado = desafioLiberado();
       if (!liberado) {
         estado = "bloqueado";
       } else {
@@ -243,6 +270,8 @@ function pintarProgresso() {
       const numero = Number(item.dataset.numero);
       if (concluidas.includes(numero)) {
         estado = "concluido";
+      } else if (!aulaLiberada(numero)) {
+        estado = "bloqueado";
       } else {
         estado = numero === proxima ? "atual" : "disponivel";
       }
