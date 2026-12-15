@@ -269,9 +269,9 @@ h3 {
 
 .colunas {
   display: grid;
-  grid-template-columns: 58fr 38fr;
-  gap: 4%;
-  align-items: start; /* topo da Py alinhado ao topo do mapa */
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: stretch;
 }
 
 /* texto só para leitores de tela */
@@ -298,9 +298,12 @@ h3 {
   border: 2px solid var(--borda);
   border-radius: var(--raio-grande);
   transform-origin: top left;
+  height: 100%;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
 }
 
-/* trilha: caminho em zigue-zague (1,2 / 4,3 / 5,6) */
 .trilha {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -312,7 +315,12 @@ h3 {
   margin: 0;
   padding: 0;
   list-style: none;
+  flex: 1;
+  align-content: center;
 }
+
+/* trilha: caminho em zigue-zague (1,2 / 4,3 / 5,6) */
+
 
 .checkpoint[data-numero="1"] { grid-area: c1; }
 .checkpoint[data-numero="2"] { grid-area: c2; }
@@ -478,9 +486,7 @@ h3 {
 
 /* ---------- 6. Coluna da Py ---------- */
 .coluna-py {
-  /* acompanha a rolagem em telas grandes */
-  position: sticky;
-  top: 6rem;
+  display: flex;
 }
 
 .py-caixa {
@@ -488,32 +494,25 @@ h3 {
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: var(--raio-grande);
-}
-
-.py-figura {
-  display: grid;
-  place-items: center;
-  gap: 0.35rem;
-  aspect-ratio: 1 / 1;
-  padding: 1rem;
-  background: var(--fundo);
-  border: 2px dashed var(--destaque);
-  border-radius: var(--raio);
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
   text-align: center;
 }
 
-.py-figura-emoji {
-  font-size: 4rem;
+.py-emoji {
+  margin: 0;
+  font-size: 8rem;
   line-height: 1;
 }
 
-.py-figura-legenda {
-  color: var(--texto-suave);
-  font-size: 0.8rem;
-}
-
 .py-texto {
-  margin: 1rem 0 0;
+  margin: 0;
+  max-width: 28ch;
 }
 
 /* ---------- 7. Sobre e rodapé ---------- */
@@ -702,17 +701,16 @@ h3 {
     gap: 2rem;
   }
 
-  /* no celular, o mapa vem primeiro e a Py vem depois */
   .coluna-py {
     position: static;
   }
 
-  .py-figura {
-    aspect-ratio: 16 / 9;
+  .py-caixa {
+    min-height: 260px;
   }
 
-  .py-figura-emoji {
-    font-size: 3rem;
+  .py-emoji {
+    font-size: 5.5rem;
   }
 }
 
@@ -727,6 +725,10 @@ h3 {
       "c4"
       "c5"
       "c6";
+  }
+
+  .mapa {
+    min-height: auto;
   }
 
   .mapa.expandido {
