@@ -251,9 +251,11 @@ const textosPy = [
 ];
 
 function pintarProgresso() {
+  const salvas = ler(CHAVE_PROGRESSO, []);
   const concluidas = aulasConcluidas();
   const proxima = AULAS.find((n) => !concluidas.includes(n)) || 0;
   const todasConcluidas = concluidas.length === AULAS.length;
+  const desafioConcluido = Array.isArray(salvas) && salvas.includes("final");
 
   $$(".checkpoint").forEach((item) => {
     const link = item.querySelector(".checkpoint-link");
@@ -263,6 +265,8 @@ function pintarProgresso() {
       const liberado = desafioLiberado();
       if (!liberado) {
         estado = "bloqueado";
+      } else if (desafioConcluido) {
+        estado = "concluido";
       } else {
         estado = todasConcluidas ? "atual" : "disponivel";
       }
