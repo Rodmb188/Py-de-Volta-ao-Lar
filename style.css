@@ -1600,3 +1600,89 @@ pre code {
 .aviso-acesso[hidden] {
   display: none !important;
 }
+
+/* ============ DICAS DA PY ============ */
+.py-ajuda {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.py-botao {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid #176B63;
+  background: #F5F8F6;
+  color: #263A35;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(38, 58, 53, 0.18);
+  padding: 0;
+}
+
+.py-botao:hover,
+.py-botao:focus-visible {
+  transform: translateY(-2px);
+}
+
+.py-botao-avatar {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.py-botao-nome {
+  font-size: 10px;
+  font-weight: 700;
+  color: #176B63;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.py-balao {
+  max-width: min(280px, calc(100vw - 32px));
+  background: #ffffff;
+  border: 2px solid #33B9A7;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 18px rgba(38, 58, 53, 0.14);
+}
+
+.py-balao[hidden] {
+  display: none !important;
+}
+
+.py-balao-texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #263A35;
+}
+
+@media (max-width: 600px) {
+  .py-ajuda {
+    right: 10px;
+    bottom: 10px;
+  }
+  .py-botao {
+    width: 56px;
+    height: 56px;
+  }
+  .py-balao {
+    max-width: min(260px, calc(100vw - 20px));
+  }
+}
+
+@media print {
+  .py-ajuda {
+    display: none !important;
+  }
+}

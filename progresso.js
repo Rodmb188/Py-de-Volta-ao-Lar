@@ -187,7 +187,7 @@
   if (confirmarRedefinir) {
     confirmarRedefinir.addEventListener("click", () => {
       limparDadosDoCurso();
-      window.location.href = "progresso.html";
+      window.location.href = "minha-jornada.html";
     });
   }
 

@@ -55,7 +55,7 @@
   function destinoBloqueio() {
     const concluidas = aulasConcluidas();
     const proxima = AULAS.find((n) => !concluidas.includes(n));
-    return proxima ? "aula" + proxima + ".html" : "index.html";
+    return proxima ? "aula-" + proxima + ".html" : "index.html";
   }
 
   function arquivoAtual() {
@@ -66,7 +66,7 @@
 
   function checarPaginaAtual() {
     const arquivo = arquivoAtual();
-    const mAula = arquivo.match(/^aula([1-5])\.html$/);
+    const mAula = arquivo.match(/^aula-?([1-5])\.html$/);
     if (mAula) {
       const numero = Number(mAula[1]);
       if (!aulaLiberada(numero)) {
@@ -75,7 +75,7 @@
       }
       return true;
     }
-    if (arquivo === "prova.html") {
+    if (arquivo === "desafio.html") {
       if (!desafioLiberado()) {
         window.location.replace(destinoBloqueio());
         return false;
@@ -92,14 +92,14 @@
 
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute("href") || "";
-      const mAula = href.match(/^aula([1-5])\.html$/);
+      const mAula = href.match(/^aula-?([1-5])\.html$/);
       if (mAula) {
         const numero = Number(mAula[1]);
         const liberada = admin || numero <= 1 || concluidas.includes(numero - 1);
         marcarLink(link, liberada, liberada ? "" : "Conclua a aula anterior para abrir esta aula.");
         return;
       }
-      if (href === "prova.html") {
+      if (href === "desafio.html") {
         const liberado = DESAFIO_SEMPRE_LIBERADO || admin || totalConcluidas === AULAS.length;
         marcarLink(link, liberado, liberado ? "" : "Conclua as 5 aulas para abrir o Desafio.");
       }
