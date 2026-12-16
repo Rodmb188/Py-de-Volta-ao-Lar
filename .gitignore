@@ -1,5 +1,5 @@
-# Dados pessoais do aluno (nome, RU, e-mail): fica só na máquina, não vai para o GitHub.
-documentos/Termo de Autorização para Participação.docx
+# Documentação local (dados pessoais/comprovantes): não vai para o GitHub.
+documentação/
 
 # Lixo de sistema
 .DS_Store
