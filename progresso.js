@@ -54,6 +54,8 @@
   const apelido = texto(perfil && perfil.apelido, "visitante");
   const avatar = texto(perfil && perfil.avatar, "🐍");
 
+  document.title = "Minha jornada - Py: de Volta ao Lar - " + apelido;
+
   const apelidoNoTopo = qs("#perfil-apelido");
   const avatarNoTopo = qs("#avatar-icone");
   if (apelidoNoTopo) apelidoNoTopo.textContent = apelido;

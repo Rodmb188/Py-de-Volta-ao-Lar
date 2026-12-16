@@ -179,6 +179,9 @@
     const aprovado = dados.resultado === "aprovado";
     const apelido = dados.apelido || (perfil && perfil.apelido) || "visitante";
     const dataCurta = dados.data ? formatarData(dados.data) : "";
+    document.title = aprovado
+      ? "Certificado - Py: de Volta ao Lar - " + apelido
+      : "Desafio - Py: de Volta ao Lar";
 
     if (notaValor) notaValor.textContent = String(nota) + "%";
     if (notaTexto) {
@@ -283,6 +286,7 @@
     marcarEmAndamento(true);
     desafios.forEach(limparDesafio);
     finalizado = false;
+    document.title = "Desafio - Py: de Volta ao Lar";
     if (botaoConferir) botaoConferir.disabled = false;
     if (areaConferir) areaConferir.hidden = false;
     if (painelResultado) painelResultado.hidden = true;
@@ -341,6 +345,8 @@
   if (botaoConferir) botaoConferir.addEventListener("click", concluir);
   if (botaoImprimirCertificado) {
     botaoImprimirCertificado.addEventListener("click", () => {
+      const apelido = (perfil && typeof perfil.apelido === "string" && perfil.apelido.trim()) ? perfil.apelido.trim() : "visitante";
+      document.title = "Certificado - Py: de Volta ao Lar - " + apelido;
       if (typeof window.print === "function") window.print();
     });
   }
