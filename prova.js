@@ -59,6 +59,7 @@
   const textoFaltando = qs("#texto-faltando");
   const listaFaltando = qs("#lista-faltando");
   const botaoFecharFaltando = qs("#fechar-faltando");
+  const botaoImprimirCertificado = qs("#botao-imprimir-certificado");
 
   let finalizado = false;
 
@@ -338,6 +339,11 @@
   }
 
   if (botaoConferir) botaoConferir.addEventListener("click", concluir);
+  if (botaoImprimirCertificado) {
+    botaoImprimirCertificado.addEventListener("click", () => {
+      if (typeof window.print === "function") window.print();
+    });
+  }
   qsa("[data-acao='refazer']").forEach((botao) => botao.addEventListener("click", refazer));
   if (botaoFecharFaltando && dialogoFaltando) {
     botaoFecharFaltando.addEventListener("click", () => dialogoFaltando.close());

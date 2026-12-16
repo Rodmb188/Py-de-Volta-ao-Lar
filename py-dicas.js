@@ -74,7 +74,7 @@
   const botao = document.createElement("button");
   botao.type = "button";
   botao.className = "py-botao";
-  botao.setAttribute("aria-label", "Ouvir dica da Py");
+  botao.setAttribute("aria-label", "Ver dica da Py");
   botao.setAttribute("aria-expanded", "false");
   botao.setAttribute("aria-controls", "py-balao");
   botao.title = "Dica da Py";

@@ -88,6 +88,25 @@
       progresso.push(aula);
       salvarDado("py:progresso", progresso);
     }
+    document.dispatchEvent(new Event("py:progresso-atualizado"));
+
+    /* fallback direto: desbloqueia links da próxima aula/desafio nesta página */
+    function desbloquearLinks(seletor) {
+      document.querySelectorAll(seletor).forEach((link) => {
+        link.classList.remove("bloqueado");
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+        link.removeAttribute("data-bloqueio-msg");
+      });
+    }
+    const proximaAula = aula + 1;
+    if (proximaAula <= 5) {
+      desbloquearLinks('a[href="aula-' + proximaAula + '.html"]');
+    }
+    const totalConcluidas = [1, 2, 3, 4, 5].filter((n) => progresso.includes(n)).length;
+    if (totalConcluidas === 5) {
+      desbloquearLinks('a[href="desafio.html"]');
+    }
 
     /* 2. evidência: uma linha por aula concluída, sem dados pessoais */
     const salvoRegistro = lerDado("py:registro", []);
@@ -100,7 +119,8 @@
       desafios: desafios.map((d) => ({
         numero: Number(d.dataset.numero || 0),
         tentativas: tentativas.get(d) || 1,
-        acertou: true,
+        acertou: d.dataset.acertou === "true",
+        concluiuAposCorrecao: d.dataset.acertou === "false",
       })),
       resultado: "concluida",
     });
@@ -120,7 +140,8 @@
     caixa.textContent = texto;
   }
 
-  function marcarResolvido(desafio) {
+  function marcarResolvido(desafio, acertou) {
+    desafio.dataset.acertou = acertou ? "true" : "false";
     desafio.dataset.resolvido = "true";
     atualizarContador();
   }
@@ -195,7 +216,7 @@
             o.disabled = true;
           });
           mostrarRetorno(desafio, "acerto", mensagemAcerto(desafio));
-          marcarResolvido(desafio);
+          marcarResolvido(desafio, true);
           return;
         }
 
@@ -213,7 +234,7 @@
             correta.dataset.estado = "certa";
           }
           mostrarRetorno(desafio, "correcao", mensagemCorrecao(desafio, correta));
-          marcarResolvido(desafio);
+          marcarResolvido(desafio, false);
         }
       });
     });
@@ -281,7 +302,7 @@
         });
         conferir.disabled = true;
         mostrarRetorno(desafio, "acerto", mensagemAcerto(desafio));
-        marcarResolvido(desafio);
+        marcarResolvido(desafio, true);
         return;
       }
 
@@ -299,7 +320,7 @@
         });
       conferir.disabled = true;
       mostrarRetorno(desafio, "correcao", mensagemCorrecao(desafio, null));
-      marcarResolvido(desafio);
+      marcarResolvido(desafio, false);
     });
   }
 

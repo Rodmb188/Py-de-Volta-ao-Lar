@@ -26,7 +26,7 @@ O site possui 5 aulas + 1 Desafio:
 - As aulas têm exercícios interativos por clique/toque (sem digitação).
 - O progresso das aulas e os registros ficam salvos no `localStorage` do navegador.
 - A página **Minha jornada** mostra um resumo e a tabela de registros, com opção de **Salvar em PDF** (impressão do navegador).
-- O Desafio mostra a nota ao final, permite refazer e, com 70% ou mais, exibe o certificado de participação.
+- O Desafio mostra a nota ao final, permite refazer e, com 70% ou mais, exibe e permite imprimir o certificado de participação.
 
 ## Progresso e acesso
 
@@ -40,7 +40,8 @@ Para testes, existe o apelido especial **`py-admin`**: ele libera aulas e Desafi
 
 ## Registro e privacidade
 
-- São guardados apenas: apelido, avatar, progresso, data, atividade e resultado.
+- São guardados apenas: apelido, avatar, progresso, data, atividade, tentativas, acertos e resultado.
+- No histórico das aulas, `acertou` registra o acerto real e `concluiuAposCorrecao` indica quando a criança avançou depois de receber a explicação.
 - Não são coletados nome completo, e-mail, telefone, endereço, foto ou gravação.
 - Os dados ficam apenas no navegador/dispositivo usado.
 - Na página **Minha jornada** é possível salvar o progresso em PDF e também **redefinir o progresso** deste navegador (útil para outra criança usar o mesmo computador).

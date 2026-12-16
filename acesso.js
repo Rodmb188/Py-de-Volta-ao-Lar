@@ -152,4 +152,5 @@
     aplicarBloqueiosNoMenu();
   }
   document.addEventListener("py:perfil-atualizado", aplicarBloqueiosNoMenu);
+  document.addEventListener("py:progresso-atualizado", aplicarBloqueiosNoMenu);
 })();

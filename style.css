@@ -437,7 +437,7 @@ h3 {
 .checkpoint[data-numero="2"]::after {
   content: "";
   position: absolute;
-  left: 70%;
+  left: 74%;
   top: 2.8rem;
   height: calc(100% + 0.8rem);
   border-left: 4px dotted #9fc8bf;
@@ -448,7 +448,7 @@ h3 {
 .checkpoint[data-numero="4"]::after {
   content: "";
   position: absolute;
-  left: 30%;
+  left: 27%;
   top: 2.8rem;
   height: calc(100% + 0.8rem);
   border-left: 4px dotted #9fc8bf;
@@ -458,8 +458,8 @@ h3 {
 
 /* --- estados dos checkpoints (o script.js troca o data-estado) --- */
 .checkpoint[data-estado="concluido"] .checkpoint-no {
-  border-color: var(--py);
-  background: #eefaf1;
+  border-color: #2e9b67;
+  background: #e8f6ee;
 }
 
 .checkpoint[data-estado="concluido"] .checkpoint-status {
@@ -482,12 +482,6 @@ h3 {
 .checkpoint[data-estado="bloqueado"] .checkpoint-no {
   border-color: #c9d5d1;
   background: #f3f6f5;
-  opacity: 0.75;
-}
-
-.checkpoint[data-estado="bloqueado"] .checkpoint-titulo,
-.checkpoint[data-estado="bloqueado"] .checkpoint-status {
-  opacity: 0.7;
 }
 
 .checkpoint[data-estado="bloqueado"] .checkpoint-link:hover .checkpoint-no {
@@ -1480,7 +1474,9 @@ pre code {
   body.pagina-prova .bloco-refazer,
   body.pagina-prova .aula-etiqueta,
   body.pagina-prova h1,
-  body.pagina-prova .resultado-final > h2 {
+  body.pagina-prova .resultado-final > h2,
+  body.pagina-prova .bloco-aprovado > h3,
+  body.pagina-prova .bloco-aprovado > p {
     display: none !important;
   }
   body.pagina-prova .aula-layout {
